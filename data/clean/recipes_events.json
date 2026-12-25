@@ -1,0 +1,151 @@
+{
+  "Recipe_XmasWreath_C": {
+    "name": "FICSMAS Wreath",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBranch_C": 15.0,
+      "Desc_XmasBallCluster_C": 6.0
+    },
+    "products": {
+      "Desc_XmasWreath_C": 2.0
+    }
+  },
+  "Recipe_Snowball_C": {
+    "name": "Snowball",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Snow_C": 15.0
+    },
+    "products": {
+      "Desc_SnowballProjectile_C": 5.0
+    }
+  },
+  "Recipe_XmasStar_C": {
+    "name": "FICSMAS Wonder Star",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasWreath_C": 5.0,
+      "Desc_CandyCane_C": 20.0
+    },
+    "products": {
+      "Desc_XmasStar_C": 1.0
+    }
+  },
+  "Recipe_XmasBall3_C": {
+    "name": "Copper FICSMAS Ornament",
+    "machine": "Build_FoundryMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBall1_C": 10.0,
+      "Desc_CopperIngot_C": 10.0
+    },
+    "products": {
+      "Desc_XmasBall3_C": 5.0
+    }
+  },
+  "Recipe_XmasBall4_C": {
+    "name": "Iron FICSMAS Ornament",
+    "machine": "Build_FoundryMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBall2_C": 15.0,
+      "Desc_IronIngot_C": 15.0
+    },
+    "products": {
+      "Desc_XmasBall4_C": 5.0
+    }
+  },
+  "Recipe_XmasBallCluster_C": {
+    "name": "FICSMAS Ornament Bundle",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBall3_C": 5.0,
+      "Desc_XmasBall4_C": 5.0
+    },
+    "products": {
+      "Desc_XmasBallCluster_C": 5.0
+    }
+  },
+  "Recipe_XmasBall1_C": {
+    "name": "Red FICSMAS Ornament",
+    "machine": "Build_SmelterMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 5.0
+    },
+    "products": {
+      "Desc_XmasBall1_C": 5.0
+    }
+  },
+  "Recipe_XmasBall2_C": {
+    "name": "Blue FICSMAS Ornament",
+    "machine": "Build_SmelterMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 5.0
+    },
+    "products": {
+      "Desc_XmasBall2_C": 10.0
+    }
+  },
+  "Recipe_Snow_C": {
+    "name": "FICSMAS Actual Snow",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 25.0
+    },
+    "products": {
+      "Desc_Snow_C": 10.0
+    }
+  },
+  "Recipe_XmasBranch_C": {
+    "name": "FICSMAS Tree Branch",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 10.0
+    },
+    "products": {
+      "Desc_XmasBranch_C": 10.0
+    }
+  },
+  "Recipe_XmasBow_C": {
+    "name": "FICSMAS Bow",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 10.0
+    },
+    "products": {
+      "Desc_XmasBow_C": 5.0
+    }
+  },
+  "Recipe_CandyCane_C": {
+    "name": "Candy Cane",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gift_C": 15.0
+    },
+    "products": {
+      "Desc_CandyCane_C": 5.0
+    }
+  }
+}

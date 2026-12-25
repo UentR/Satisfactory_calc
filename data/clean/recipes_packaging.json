@@ -1,0 +1,314 @@
+{
+  "Recipe_PackagedNitricAcid_C": {
+    "name": "Packaged Nitric Acid",
+    "machine": "Build_Packager_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NitricAcid_C": 30.0,
+      "Desc_GasTank_C": 30.0
+    },
+    "products": {
+      "Desc_PackagedNitricAcid_C": 30.0
+    }
+  },
+  "Recipe_UnpackageNitricAcid_C": {
+    "name": "Unpackage Nitric Acid",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedNitricAcid_C": 20.0
+    },
+    "products": {
+      "Desc_NitricAcid_C": 20.0,
+      "Desc_GasTank_C": 20.0
+    }
+  },
+  "Recipe_PackagedRocketFuel_C": {
+    "name": "Packaged Rocket Fuel",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_RocketFuel_C": 120.0,
+      "Desc_GasTank_C": 60.0
+    },
+    "products": {
+      "Desc_PackagedRocketFuel_C": 60.0
+    }
+  },
+  "Recipe_UnpackageRocketFuel_C": {
+    "name": "Unpackage Rocket Fuel",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedRocketFuel_C": 60.0
+    },
+    "products": {
+      "Desc_RocketFuel_C": 120.0,
+      "Desc_GasTank_C": 60.0
+    }
+  },
+  "Recipe_PackagedIonizedFuel_C": {
+    "name": "Packaged Ionized Fuel",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IonizedFuel_C": 80.0,
+      "Desc_GasTank_C": 40.0
+    },
+    "products": {
+      "Desc_PackagedIonizedFuel_C": 40.0
+    }
+  },
+  "Recipe_UnpackageIonizedFuel_C": {
+    "name": "Unpackage Ionized Fuel",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedIonizedFuel_C": 40.0
+    },
+    "products": {
+      "Desc_IonizedFuel_C": 80.0,
+      "Desc_GasTank_C": 40.0
+    }
+  },
+  "Recipe_PackagedNitrogen_C": {
+    "name": "Packaged Nitrogen Gas",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NitrogenGas_C": 240.0,
+      "Desc_GasTank_C": 60.0
+    },
+    "products": {
+      "Desc_PackagedNitrogenGas_C": 60.0
+    }
+  },
+  "Recipe_UnpackageNitrogen_C": {
+    "name": "Unpackage Nitrogen Gas",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedNitrogenGas_C": 60.0
+    },
+    "products": {
+      "Desc_NitrogenGas_C": 240.0,
+      "Desc_GasTank_C": 60.0
+    }
+  },
+  "Recipe_PackagedAlumina_C": {
+    "name": "Packaged Alumina Solution",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminaSolution_C": 120.0,
+      "Desc_FluidCanister_C": 120.0
+    },
+    "products": {
+      "Desc_PackagedAlumina_C": 120.0
+    }
+  },
+  "Recipe_UnpackageAlumina_C": {
+    "name": "Unpackage Alumina Solution",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedAlumina_C": 120.0
+    },
+    "products": {
+      "Desc_AluminaSolution_C": 120.0,
+      "Desc_FluidCanister_C": 120.0
+    }
+  },
+  "Recipe_Fuel_C": {
+    "name": "Packaged Fuel",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidFuel_C": 40.0,
+      "Desc_FluidCanister_C": 40.0
+    },
+    "products": {
+      "Desc_Fuel_C": 40.0
+    }
+  },
+  "Recipe_PackagedTurboFuel_C": {
+    "name": "Packaged Turbofuel",
+    "machine": "Build_Packager_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidTurboFuel_C": 20.0,
+      "Desc_FluidCanister_C": 20.0
+    },
+    "products": {
+      "Desc_TurboFuel_C": 20.0
+    }
+  },
+  "Recipe_UnpackageFuel_C": {
+    "name": "Unpackage Fuel",
+    "machine": "Build_Packager_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Fuel_C": 60.0
+    },
+    "products": {
+      "Desc_LiquidFuel_C": 60.0,
+      "Desc_FluidCanister_C": 60.0
+    }
+  },
+  "Recipe_UnpackageTurboFuel_C": {
+    "name": "Unpackage Turbofuel",
+    "machine": "Build_Packager_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_TurboFuel_C": 20.0
+    },
+    "products": {
+      "Desc_LiquidTurboFuel_C": 20.0,
+      "Desc_FluidCanister_C": 20.0
+    }
+  },
+  "Recipe_PackagedBiofuel_C": {
+    "name": "Packaged Liquid Biofuel",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidBiofuel_C": 40.0,
+      "Desc_FluidCanister_C": 40.0
+    },
+    "products": {
+      "Desc_PackagedBiofuel_C": 40.0
+    }
+  },
+  "Recipe_UnpackageBioFuel_C": {
+    "name": "Unpackage Liquid Biofuel",
+    "machine": "Build_Packager_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedBiofuel_C": 60.0
+    },
+    "products": {
+      "Desc_LiquidBiofuel_C": 60.0,
+      "Desc_FluidCanister_C": 60.0
+    }
+  },
+  "Recipe_PackagedCrudeOil_C": {
+    "name": "Packaged Oil",
+    "machine": "Build_Packager_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidOil_C": 30.0,
+      "Desc_FluidCanister_C": 30.0
+    },
+    "products": {
+      "Desc_PackagedOil_C": 30.0
+    }
+  },
+  "Recipe_UnpackageOil_C": {
+    "name": "Unpackage Oil",
+    "machine": "Build_Packager_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedOil_C": 60.0
+    },
+    "products": {
+      "Desc_LiquidOil_C": 60.0,
+      "Desc_FluidCanister_C": 60.0
+    }
+  },
+  "Recipe_PackagedOilResidue_C": {
+    "name": "Packaged Heavy Oil Residue",
+    "machine": "Build_Packager_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HeavyOilResidue_C": 30.0,
+      "Desc_FluidCanister_C": 30.0
+    },
+    "products": {
+      "Desc_PackagedOilResidue_C": 30.0
+    }
+  },
+  "Recipe_UnpackageOilResidue_C": {
+    "name": "Unpackage Heavy Oil Residue",
+    "machine": "Build_Packager_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedOilResidue_C": 20.0
+    },
+    "products": {
+      "Desc_HeavyOilResidue_C": 20.0,
+      "Desc_FluidCanister_C": 20.0
+    }
+  },
+  "Recipe_PackagedWater_C": {
+    "name": "Packaged Water",
+    "machine": "Build_Packager_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Water_C": 60.0,
+      "Desc_FluidCanister_C": 60.0
+    },
+    "products": {
+      "Desc_PackagedWater_C": 60.0
+    }
+  },
+  "Recipe_UnpackageWater_C": {
+    "name": "Unpackage Water",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedWater_C": 120.0
+    },
+    "products": {
+      "Desc_Water_C": 120.0,
+      "Desc_FluidCanister_C": 120.0
+    }
+  },
+  "Recipe_PackagedSulfuricAcid_C": {
+    "name": "Packaged Sulfuric Acid",
+    "machine": "Build_Packager_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SulfuricAcid_C": 40.0,
+      "Desc_FluidCanister_C": 40.0
+    },
+    "products": {
+      "Desc_PackagedSulfuricAcid_C": 40.0
+    }
+  },
+  "Recipe_UnpackageSulfuricAcid_C": {
+    "name": "Unpackage Sulfuric Acid",
+    "machine": "Build_Packager_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PackagedSulfuricAcid_C": 60.0
+    },
+    "products": {
+      "Desc_SulfuricAcid_C": 60.0,
+      "Desc_FluidCanister_C": 60.0
+    }
+  }
+}

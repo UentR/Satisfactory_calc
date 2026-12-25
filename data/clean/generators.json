@@ -1,0 +1,143 @@
+{
+  "Build_GeneratorBiomass_Automated_C": {
+    "name": "Biomass Burner",
+    "nativeClass": "FGBuildableGeneratorFuel",
+    "powerProductionMW": 30.0,
+    "supplementalToPowerRatio": 0.0,
+    "fuel": [
+      {
+        "mFuelClass": "Desc_Leaves_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_Wood_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_Mycelia_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_GenericBiomass_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_Biofuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_PackagedBiofuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      }
+    ]
+  },
+  "Build_GeneratorCoal_C": {
+    "name": "Coal-Powered Generator",
+    "nativeClass": "FGBuildableGeneratorFuel",
+    "powerProductionMW": 75.0,
+    "supplementalToPowerRatio": 10.0,
+    "fuel": [
+      {
+        "mFuelClass": "Desc_Coal_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_CompactedCoal_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_PetroleumCoke_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      }
+    ]
+  },
+  "Build_GeneratorFuel_C": {
+    "name": "Fuel-Powered Generator",
+    "nativeClass": "FGBuildableGeneratorFuel",
+    "powerProductionMW": 250.0,
+    "supplementalToPowerRatio": 0.0,
+    "fuel": [
+      {
+        "mFuelClass": "Desc_LiquidFuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_LiquidTurboFuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_LiquidBiofuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_RocketFuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      },
+      {
+        "mFuelClass": "Desc_IonizedFuel_C",
+        "mSupplementalResourceClass": "",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      }
+    ]
+  },
+  "Build_GeneratorNuclear_C": {
+    "name": "Nuclear Power Plant",
+    "nativeClass": "FGBuildableGeneratorNuclear",
+    "powerProductionMW": 2500.0,
+    "supplementalToPowerRatio": 1.6,
+    "fuel": [
+      {
+        "mFuelClass": "Desc_NuclearFuelRod_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "Desc_NuclearWaste_C",
+        "mByproductAmount": "50"
+      },
+      {
+        "mFuelClass": "Desc_PlutoniumFuelRod_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "Desc_PlutoniumWaste_C",
+        "mByproductAmount": "10"
+      },
+      {
+        "mFuelClass": "Desc_FicsoniumFuelRod_C",
+        "mSupplementalResourceClass": "Desc_Water_C",
+        "mByproduct": "",
+        "mByproductAmount": ""
+      }
+    ]
+  },
+  "Build_GeneratorGeoThermal_C": {
+    "name": "Geothermal Generator",
+    "nativeClass": "FGBuildableGeneratorGeoThermal",
+    "powerProductionMW": 0.0,
+    "supplementalToPowerRatio": 0.0,
+    "fuel": []
+  }
+}

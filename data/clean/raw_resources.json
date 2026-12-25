@@ -1,0 +1,36 @@
+{
+  "official_resources": {
+    "Desc_Coal_C": "Coal",
+    "Desc_LiquidOil_C": "Crude Oil",
+    "Desc_NitrogenGas_C": "Nitrogen Gas",
+    "Desc_OreBauxite_C": "Bauxite",
+    "Desc_OreCopper_C": "Copper Ore",
+    "Desc_OreGold_C": "Caterium Ore",
+    "Desc_OreIron_C": "Iron Ore",
+    "Desc_OreUranium_C": "Uranium",
+    "Desc_RawQuartz_C": "Raw Quartz",
+    "Desc_SAM_C": "SAM",
+    "Desc_Stone_C": "Limestone",
+    "Desc_Sulfur_C": "Sulfur",
+    "Desc_Water_C": "Water"
+  },
+  "never_produced_in_machine": {
+    "Desc_CandyCane_C": "Candy Cane",
+    "Desc_Crystal_C": "Blue Power Slug",
+    "Desc_Crystal_mk2_C": "Yellow Power Slug",
+    "Desc_Crystal_mk3_C": "Purple Power Slug",
+    "Desc_HatcherParts_C": "Hatcher Remains",
+    "Desc_HogParts_C": "Hog Remains",
+    "Desc_Leaves_C": "Leaves",
+    "Desc_Mycelia_C": "Mycelia",
+    "Desc_NuclearWaste_C": "Uranium Waste",
+    "Desc_PlutoniumWaste_C": "Plutonium Waste",
+    "Desc_SAM_C": "SAM",
+    "Desc_Snow_C": "FICSMAS Actual Snow",
+    "Desc_SpitterParts_C": "Spitter Remains",
+    "Desc_StingerParts_C": "Stinger Remains",
+    "Desc_Wood_C": "Wood",
+    "Desc_XmasBow_C": "FICSMAS Bow",
+    "Desc_XmasBranch_C": "FICSMAS Tree Branch"
+  }
+}

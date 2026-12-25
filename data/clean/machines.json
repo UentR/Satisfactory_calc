@@ -1,0 +1,57 @@
+{
+  "Build_ConstructorMk1_C": {
+    "name": "Constructor",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 4.0
+  },
+  "Build_SmelterMk1_C": {
+    "name": "Smelter",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 4.0
+  },
+  "Build_FoundryMk1_C": {
+    "name": "Foundry",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 16.0
+  },
+  "Build_OilRefinery_C": {
+    "name": "Refinery",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 30.0
+  },
+  "Build_Packager_C": {
+    "name": "Packager",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 10.0
+  },
+  "Build_ManufacturerMk1_C": {
+    "name": "Manufacturer",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 55.0
+  },
+  "Build_AssemblerMk1_C": {
+    "name": "Assembler",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 15.0
+  },
+  "Build_Blender_C": {
+    "name": "Blender",
+    "nativeClass": "FGBuildableManufacturer",
+    "powerConsumptionMW": 75.0
+  },
+  "Build_HadronCollider_C": {
+    "name": "Particle Accelerator",
+    "nativeClass": "FGBuildableManufacturerVariablePower",
+    "powerConsumptionMW": 0.0
+  },
+  "Build_Converter_C": {
+    "name": "Converter",
+    "nativeClass": "FGBuildableManufacturerVariablePower",
+    "powerConsumptionMW": 0.0
+  },
+  "Build_QuantumEncoder_C": {
+    "name": "Quantum Encoder",
+    "nativeClass": "FGBuildableManufacturerVariablePower",
+    "powerConsumptionMW": 0.0
+  }
+}

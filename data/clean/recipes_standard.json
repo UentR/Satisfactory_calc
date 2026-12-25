@@ -1,0 +1,1896 @@
+{
+  "Recipe_IronPlate_C": {
+    "name": "Iron Plate",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronIngot_C": 30.0
+    },
+    "products": {
+      "Desc_IronPlate_C": 20.0
+    }
+  },
+  "Recipe_IronRod_C": {
+    "name": "Iron Rod",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronIngot_C": 15.0
+    },
+    "products": {
+      "Desc_IronRod_C": 15.0
+    }
+  },
+  "Recipe_IngotIron_C": {
+    "name": "Iron Ingot",
+    "machine": "Build_SmelterMk1_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreIron_C": 30.0
+    },
+    "products": {
+      "Desc_IronIngot_C": 30.0
+    }
+  },
+  "Recipe_Biomass_Leaves_C": {
+    "name": "Biomass (Leaves)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 5.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Leaves_C": 120.0
+    },
+    "products": {
+      "Desc_GenericBiomass_C": 60.0
+    }
+  },
+  "Recipe_Biomass_Wood_C": {
+    "name": "Biomass (Wood)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Wood_C": 60.0
+    },
+    "products": {
+      "Desc_GenericBiomass_C": 300.0
+    }
+  },
+  "Recipe_Cable_C": {
+    "name": "Cable",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Wire_C": 60.0
+    },
+    "products": {
+      "Desc_Cable_C": 30.0
+    }
+  },
+  "Recipe_Wire_C": {
+    "name": "Wire",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperIngot_C": 15.0
+    },
+    "products": {
+      "Desc_Wire_C": 30.0
+    }
+  },
+  "Recipe_IngotCopper_C": {
+    "name": "Copper Ingot",
+    "machine": "Build_SmelterMk1_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreCopper_C": 30.0
+    },
+    "products": {
+      "Desc_CopperIngot_C": 30.0
+    }
+  },
+  "Recipe_Concrete_C": {
+    "name": "Concrete",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Stone_C": 45.0
+    },
+    "products": {
+      "Desc_Cement_C": 15.0
+    }
+  },
+  "Recipe_IronPlateReinforced_C": {
+    "name": "Reinforced Iron Plate",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronPlate_C": 30.0,
+      "Desc_IronScrew_C": 60.0
+    },
+    "products": {
+      "Desc_IronPlateReinforced_C": 5.0
+    }
+  },
+  "Recipe_Screw_C": {
+    "name": "Screws",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronRod_C": 10.0
+    },
+    "products": {
+      "Desc_IronScrew_C": 40.0
+    }
+  },
+  "Recipe_SteelBeam_C": {
+    "name": "Steel Beam",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SteelIngot_C": 60.0
+    },
+    "products": {
+      "Desc_SteelPlate_C": 15.0
+    }
+  },
+  "Recipe_SteelPipe_C": {
+    "name": "Steel Pipe",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SteelIngot_C": 30.0
+    },
+    "products": {
+      "Desc_SteelPipe_C": 20.0
+    }
+  },
+  "Recipe_IngotSteel_C": {
+    "name": "Steel Ingot",
+    "machine": "Build_FoundryMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreIron_C": 45.0,
+      "Desc_Coal_C": 45.0
+    },
+    "products": {
+      "Desc_SteelIngot_C": 45.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_2_C": {
+    "name": "Versatile Framework",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_ModularFrame_C": 2.5,
+      "Desc_SteelPlate_C": 30.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_2_C": 5.0
+    }
+  },
+  "Recipe_Silica_C": {
+    "name": "Silica",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_RawQuartz_C": 22.5
+    },
+    "products": {
+      "Desc_Silica_C": 37.5
+    }
+  },
+  "Recipe_ResidualFuel_C": {
+    "name": "Residual Fuel",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HeavyOilResidue_C": 60.0
+    },
+    "products": {
+      "Desc_LiquidFuel_C": 40.0
+    }
+  },
+  "Recipe_Plastic_C": {
+    "name": "Plastic",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidOil_C": 30.0
+    },
+    "products": {
+      "Desc_Plastic_C": 20.0,
+      "Desc_HeavyOilResidue_C": 10.0
+    }
+  },
+  "Recipe_CircuitBoard_C": {
+    "name": "Circuit Board",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperSheet_C": 15.0,
+      "Desc_Plastic_C": 30.0
+    },
+    "products": {
+      "Desc_CircuitBoard_C": 7.5
+    }
+  },
+  "Recipe_Rubber_C": {
+    "name": "Rubber",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidOil_C": 30.0
+    },
+    "products": {
+      "Desc_Rubber_C": 20.0,
+      "Desc_HeavyOilResidue_C": 20.0
+    }
+  },
+  "Recipe_ResidualRubber_C": {
+    "name": "Residual Rubber",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PolymerResin_C": 40.0,
+      "Desc_Water_C": 40.0
+    },
+    "products": {
+      "Desc_Rubber_C": 20.0
+    }
+  },
+  "Recipe_LiquidFuel_C": {
+    "name": "Fuel",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidOil_C": 60.0
+    },
+    "products": {
+      "Desc_LiquidFuel_C": 40.0,
+      "Desc_PolymerResin_C": 30.0
+    }
+  },
+  "Recipe_ResidualPlastic_C": {
+    "name": "Residual Plastic",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PolymerResin_C": 60.0,
+      "Desc_Water_C": 20.0
+    },
+    "products": {
+      "Desc_Plastic_C": 20.0
+    }
+  },
+  "Recipe_PetroleumCoke_C": {
+    "name": "Petroleum Coke",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HeavyOilResidue_C": 40.0
+    },
+    "products": {
+      "Desc_PetroleumCoke_C": 120.0
+    }
+  },
+  "Recipe_EncasedIndustrialBeam_C": {
+    "name": "Encased Industrial Beam",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 10.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SteelPlate_C": 18.0,
+      "Desc_Cement_C": 36.0
+    },
+    "products": {
+      "Desc_SteelPlateReinforced_C": 6.0
+    }
+  },
+  "Recipe_Motor_C": {
+    "name": "Motor",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Rotor_C": 10.0,
+      "Desc_Stator_C": 10.0
+    },
+    "products": {
+      "Desc_Motor_C": 5.0
+    }
+  },
+  "Recipe_Stator_C": {
+    "name": "Stator",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SteelPipe_C": 15.0,
+      "Desc_Wire_C": 40.0
+    },
+    "products": {
+      "Desc_Stator_C": 5.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_3_C": {
+    "name": "Automated Wiring",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Stator_C": 2.5,
+      "Desc_Cable_C": 50.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_3_C": 2.5
+    }
+  },
+  "Recipe_Quickwire_C": {
+    "name": "Quickwire",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 5.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_GoldIngot_C": 12.0
+    },
+    "products": {
+      "Desc_HighSpeedWire_C": 60.0
+    }
+  },
+  "Recipe_QuartzCrystal_C": {
+    "name": "Quartz Crystal",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_RawQuartz_C": 37.5
+    },
+    "products": {
+      "Desc_QuartzCrystal_C": 22.5
+    }
+  },
+  "Recipe_CrystalOscillator_C": {
+    "name": "Crystal Oscillator",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_QuartzCrystal_C": 18.0,
+      "Desc_Cable_C": 14.0,
+      "Desc_IronPlateReinforced_C": 2.5
+    },
+    "products": {
+      "Desc_CrystalOscillator_C": 1.0
+    }
+  },
+  "Recipe_SpikedRebar_C": {
+    "name": "Iron Rebar",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronRod_C": 15.0
+    },
+    "products": {
+      "Desc_SpikedRebar_C": 15.0
+    }
+  },
+  "Recipe_NitricAcid_C": {
+    "name": "Nitric Acid",
+    "machine": "Build_Blender_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NitrogenGas_C": 120.0,
+      "Desc_Water_C": 30.0,
+      "Desc_IronPlate_C": 10.0
+    },
+    "products": {
+      "Desc_NitricAcid_C": 30.0
+    }
+  },
+  "Recipe_Nobelisk_C": {
+    "name": "Nobelisk",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gunpowder_C": 20.0,
+      "Desc_SteelPipe_C": 20.0
+    },
+    "products": {
+      "Desc_NobeliskExplosive_C": 10.0
+    }
+  },
+  "Recipe_PlutoniumFuelRod_C": {
+    "name": "Plutonium Fuel Rod",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 240.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PlutoniumCell_C": 7.5,
+      "Desc_SteelPlate_C": 4.5,
+      "Desc_ElectromagneticControlRod_C": 1.5,
+      "Desc_AluminumPlateReinforced_C": 2.5
+    },
+    "products": {
+      "Desc_PlutoniumFuelRod_C": 0.25
+    }
+  },
+  "Recipe_PlutoniumCell_C": {
+    "name": "Encased Plutonium Cell",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PlutoniumPellet_C": 10.0,
+      "Desc_Cement_C": 20.0
+    },
+    "products": {
+      "Desc_PlutoniumCell_C": 5.0
+    }
+  },
+  "Recipe_PressureConversionCube_C": {
+    "name": "Pressure Conversion Cube",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_ModularFrameFused_C": 1.0,
+      "Desc_ModularFrameLightweight_C": 2.0
+    },
+    "products": {
+      "Desc_PressureConversionCube_C": 1.0
+    }
+  },
+  "Recipe_Plutonium_C": {
+    "name": "Plutonium Pellet",
+    "machine": "Build_HadronCollider_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NonFissibleUranium_C": 100.0,
+      "Desc_NuclearWaste_C": 25.0
+    },
+    "products": {
+      "Desc_PlutoniumPellet_C": 30.0
+    }
+  },
+  "Recipe_NonFissileUranium_C": {
+    "name": "Non-Fissile Uranium",
+    "machine": "Build_Blender_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NuclearWaste_C": 37.5,
+      "Desc_Silica_C": 25.0,
+      "Desc_NitricAcid_C": 15.0,
+      "Desc_SulfuricAcid_C": 15.0
+    },
+    "products": {
+      "Desc_NonFissibleUranium_C": 50.0,
+      "Desc_Water_C": 15.0
+    }
+  },
+  "Recipe_CopperDust_C": {
+    "name": "Copper Powder",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperIngot_C": 300.0
+    },
+    "products": {
+      "Desc_CopperDust_C": 50.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_9_C": {
+    "name": "Nuclear Pasta",
+    "machine": "Build_HadronCollider_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperDust_C": 100.0,
+      "Desc_PressureConversionCube_C": 0.5
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_9_C": 0.5
+    }
+  },
+  "Recipe_TimeCrystal_C": {
+    "name": "Time Crystal",
+    "machine": "Build_Converter_C",
+    "time": 10.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Diamond_C": 12.0
+    },
+    "products": {
+      "Desc_TimeCrystal_C": 6.0
+    }
+  },
+  "Recipe_Diamond_C": {
+    "name": "Diamonds",
+    "machine": "Build_HadronCollider_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Coal_C": 600.0
+    },
+    "products": {
+      "Desc_Diamond_C": 30.0
+    }
+  },
+  "Recipe_SAMFluctuator_C": {
+    "name": "SAM Fluctuator",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 60.0,
+      "Desc_Wire_C": 50.0,
+      "Desc_SteelPipe_C": 30.0
+    },
+    "products": {
+      "Desc_SAMFluctuator_C": 10.0
+    }
+  },
+  "Recipe_IngotSAM_C": {
+    "name": "Reanimated SAM",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAM_C": 120.0
+    },
+    "products": {
+      "Desc_SAMIngot_C": 30.0
+    }
+  },
+  "Recipe_Coal_Iron_C": {
+    "name": "Coal (Iron)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreIron_C": 180.0
+    },
+    "products": {
+      "Desc_Coal_C": 120.0
+    }
+  },
+  "Recipe_Coal_Limestone_C": {
+    "name": "Coal (Limestone)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Stone_C": 360.0
+    },
+    "products": {
+      "Desc_Coal_C": 120.0
+    }
+  },
+  "Recipe_Copper_Quartz_C": {
+    "name": "Copper Ore (Quartz)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_RawQuartz_C": 100.0
+    },
+    "products": {
+      "Desc_OreCopper_C": 120.0
+    }
+  },
+  "Recipe_Iron_Limestone_C": {
+    "name": "Iron Ore (Limestone)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Stone_C": 240.0
+    },
+    "products": {
+      "Desc_OreIron_C": 120.0
+    }
+  },
+  "Recipe_Quartz_Coal_C": {
+    "name": "Raw Quartz (Coal)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Coal_C": 240.0
+    },
+    "products": {
+      "Desc_RawQuartz_C": 120.0
+    }
+  },
+  "Recipe_FicsiteMesh_C": {
+    "name": "Ficsite Trigon",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_FicsiteIngot_C": 10.0
+    },
+    "products": {
+      "Desc_FicsiteMesh_C": 30.0
+    }
+  },
+  "Recipe_FicsiteIngot_Iron_C": {
+    "name": "Ficsite Ingot (Iron)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 40.0,
+      "Desc_IronIngot_C": 240.0
+    },
+    "products": {
+      "Desc_FicsiteIngot_C": 10.0
+    }
+  },
+  "Recipe_FicsiteIngot_AL_C": {
+    "name": "Ficsite Ingot (Aluminum)",
+    "machine": "Build_Converter_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 60.0,
+      "Desc_AluminumIngot_C": 120.0
+    },
+    "products": {
+      "Desc_FicsiteIngot_C": 30.0
+    }
+  },
+  "Recipe_FicsiteIngot_CAT_C": {
+    "name": "Ficsite Ingot (Caterium)",
+    "machine": "Build_Converter_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 45.0,
+      "Desc_GoldIngot_C": 60.0
+    },
+    "products": {
+      "Desc_FicsiteIngot_C": 15.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_10_C": {
+    "name": "Biochemical Sculptor",
+    "machine": "Build_Blender_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_7_C": 0.5,
+      "Desc_FicsiteMesh_C": 40.0,
+      "Desc_Water_C": 10.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_10_C": 2.0
+    }
+  },
+  "Recipe_Bauxite_Copper_C": {
+    "name": "Bauxite (Copper)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreCopper_C": 180.0
+    },
+    "products": {
+      "Desc_OreBauxite_C": 120.0
+    }
+  },
+  "Recipe_Nitrogen_Bauxite_C": {
+    "name": "Nitrogen Gas (Bauxite)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreBauxite_C": 100.0
+    },
+    "products": {
+      "Desc_NitrogenGas_C": 120.0
+    }
+  },
+  "Recipe_Quartz_Bauxite_C": {
+    "name": "Raw Quartz (Bauxite)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreBauxite_C": 100.0
+    },
+    "products": {
+      "Desc_RawQuartz_C": 120.0
+    }
+  },
+  "Recipe_Caterium_Copper_C": {
+    "name": "Caterium Ore (Copper)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreCopper_C": 150.0
+    },
+    "products": {
+      "Desc_OreGold_C": 120.0
+    }
+  },
+  "Recipe_Caterium_Quartz_C": {
+    "name": "Caterium Ore (Quartz)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_RawQuartz_C": 120.0
+    },
+    "products": {
+      "Desc_OreGold_C": 120.0
+    }
+  },
+  "Recipe_Nitrogen_Caterium_C": {
+    "name": "Nitrogen Gas (Caterium)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreGold_C": 120.0
+    },
+    "products": {
+      "Desc_NitrogenGas_C": 120.0
+    }
+  },
+  "Recipe_Bauxite_Caterium_C": {
+    "name": "Bauxite (Caterium)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreGold_C": 150.0
+    },
+    "products": {
+      "Desc_OreBauxite_C": 120.0
+    }
+  },
+  "Recipe_Copper_Sulfur_C": {
+    "name": "Copper Ore (Sulfur)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Sulfur_C": 120.0
+    },
+    "products": {
+      "Desc_OreCopper_C": 120.0
+    }
+  },
+  "Recipe_Limestone_Sulfur_C": {
+    "name": "Limestone (Sulfur)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Sulfur_C": 20.0
+    },
+    "products": {
+      "Desc_Stone_C": 120.0
+    }
+  },
+  "Recipe_Sulfur_Coal_C": {
+    "name": "Sulfur (Coal)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_Coal_C": 200.0
+    },
+    "products": {
+      "Desc_Sulfur_C": 120.0
+    }
+  },
+  "Recipe_Sulfur_Iron_C": {
+    "name": "Sulfur (Iron)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreIron_C": 300.0
+    },
+    "products": {
+      "Desc_Sulfur_C": 120.0
+    }
+  },
+  "Recipe_Uranium_Bauxite_C": {
+    "name": "Uranium Ore (Bauxite)",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 10.0,
+      "Desc_OreBauxite_C": 480.0
+    },
+    "products": {
+      "Desc_OreUranium_C": 120.0
+    }
+  },
+  "Recipe_SyntheticPowerShard_C": {
+    "name": "Synthetic Power Shard",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_TimeCrystal_C": 10.0,
+      "Desc_DarkMatter_C": 10.0,
+      "Desc_QuartzCrystal_C": 60.0,
+      "Desc_QuantumEnergy_C": 60.0
+    },
+    "products": {
+      "Desc_CrystalShard_C": 5.0,
+      "Desc_DarkEnergy_C": 60.0
+    }
+  },
+  "Recipe_DarkEnergy_C": {
+    "name": "Dark Matter Residue",
+    "machine": "Build_Converter_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMIngot_C": 50.0
+    },
+    "products": {
+      "Desc_DarkEnergy_C": 100.0
+    }
+  },
+  "Recipe_QuantumEnergy_C": {
+    "name": "Excited Photonic Matter",
+    "machine": "Build_Converter_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {},
+    "products": {
+      "Desc_QuantumEnergy_C": 200.0
+    }
+  },
+  "Recipe_DarkMatter_C": {
+    "name": "Dark Matter Crystal",
+    "machine": "Build_HadronCollider_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Diamond_C": 30.0,
+      "Desc_DarkEnergy_C": 150.0
+    },
+    "products": {
+      "Desc_DarkMatter_C": 30.0
+    }
+  },
+  "Recipe_SuperpositionOscillator_C": {
+    "name": "Superposition Oscillator",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_DarkMatter_C": 30.0,
+      "Desc_CrystalOscillator_C": 5.0,
+      "Desc_AluminumPlate_C": 45.0,
+      "Desc_QuantumEnergy_C": 125.0
+    },
+    "products": {
+      "Desc_QuantumOscillator_C": 5.0,
+      "Desc_DarkEnergy_C": 125.0
+    }
+  },
+  "Recipe_TemporalProcessor_C": {
+    "name": "Neural-Quantum Processor",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 20.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_TimeCrystal_C": 15.0,
+      "Desc_ComputerSuper_C": 3.0,
+      "Desc_FicsiteMesh_C": 45.0,
+      "Desc_QuantumEnergy_C": 75.0
+    },
+    "products": {
+      "Desc_TemporalProcessor_C": 3.0,
+      "Desc_DarkEnergy_C": 75.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_12_C": {
+    "name": "AI Expansion Server",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 15.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_6_C": 4.0,
+      "Desc_TemporalProcessor_C": 4.0,
+      "Desc_QuantumOscillator_C": 4.0,
+      "Desc_QuantumEnergy_C": 100.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_12_C": 4.0,
+      "Desc_DarkEnergy_C": 100.0
+    }
+  },
+  "Recipe_RocketFuel_C": {
+    "name": "Rocket Fuel",
+    "machine": "Build_Blender_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_LiquidTurboFuel_C": 60.0,
+      "Desc_NitricAcid_C": 10.0
+    },
+    "products": {
+      "Desc_RocketFuel_C": 100.0,
+      "Desc_CompactedCoal_C": 10.0
+    }
+  },
+  "Recipe_IonizedFuel_C": {
+    "name": "Ionized Fuel",
+    "machine": "Build_OilRefinery_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_RocketFuel_C": 40.0,
+      "Desc_CrystalShard_C": 2.5
+    },
+    "products": {
+      "Desc_IonizedFuel_C": 40.0,
+      "Desc_CompactedCoal_C": 5.0
+    }
+  },
+  "Recipe_HeatSink_C": {
+    "name": "Heat Sink",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumPlate_C": 37.5,
+      "Desc_CopperSheet_C": 22.5
+    },
+    "products": {
+      "Desc_AluminumPlateReinforced_C": 7.5
+    }
+  },
+  "Recipe_CoolingSystem_C": {
+    "name": "Cooling System",
+    "machine": "Build_Blender_C",
+    "time": 10.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumPlateReinforced_C": 12.0,
+      "Desc_Rubber_C": 12.0,
+      "Desc_Water_C": 30.0,
+      "Desc_NitrogenGas_C": 150.0
+    },
+    "products": {
+      "Desc_CoolingSystem_C": 6.0
+    }
+  },
+  "Recipe_FusedModularFrame_C": {
+    "name": "Fused Modular Frame",
+    "machine": "Build_Blender_C",
+    "time": 40.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_ModularFrameHeavy_C": 1.5,
+      "Desc_AluminumCasing_C": 75.0,
+      "Desc_NitrogenGas_C": 37.5
+    },
+    "products": {
+      "Desc_ModularFrameFused_C": 1.5
+    }
+  },
+  "Recipe_GasTank_C": {
+    "name": "Empty Fluid Tank",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumIngot_C": 60.0
+    },
+    "products": {
+      "Desc_GasTank_C": 60.0
+    }
+  },
+  "Recipe_ElectromagneticControlRod_C": {
+    "name": "Electromagnetic Control Rod",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 30.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Stator_C": 6.0,
+      "Desc_CircuitBoardHighSpeed_C": 4.0
+    },
+    "products": {
+      "Desc_ElectromagneticControlRod_C": 4.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_6_C": {
+    "name": "Magnetic Field Generator",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_2_C": 2.5,
+      "Desc_ElectromagneticControlRod_C": 1.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_6_C": 1.0
+    }
+  },
+  "Recipe_UraniumCell_C": {
+    "name": "Encased Uranium Cell",
+    "machine": "Build_Blender_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreUranium_C": 50.0,
+      "Desc_Cement_C": 15.0,
+      "Desc_SulfuricAcid_C": 40.0
+    },
+    "products": {
+      "Desc_UraniumCell_C": 25.0,
+      "Desc_SulfuricAcid_C": 10.0
+    }
+  },
+  "Recipe_NuclearFuelRod_C": {
+    "name": "Uranium Fuel Rod",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 150.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_UraniumCell_C": 20.0,
+      "Desc_SteelPlateReinforced_C": 1.2,
+      "Desc_ElectromagneticControlRod_C": 2.0
+    },
+    "products": {
+      "Desc_NuclearFuelRod_C": 0.4
+    }
+  },
+  "Recipe_MotorTurbo_C": {
+    "name": "Turbo Motor",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 32.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CoolingSystem_C": 7.5,
+      "Desc_ModularFrameLightweight_C": 3.75,
+      "Desc_Motor_C": 7.5,
+      "Desc_Rubber_C": 45.0
+    },
+    "products": {
+      "Desc_MotorLightweight_C": 1.875
+    }
+  },
+  "Recipe_SpaceElevatorPart_8_C": {
+    "name": "Thermal Propulsion Rocket",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_4_C": 2.5,
+      "Desc_MotorLightweight_C": 1.0,
+      "Desc_CoolingSystem_C": 3.0,
+      "Desc_ModularFrameFused_C": 1.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_8_C": 1.0
+    }
+  },
+  "Recipe_ComputerSuper_C": {
+    "name": "Supercomputer",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 32.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Computer_C": 7.5,
+      "Desc_CircuitBoardHighSpeed_C": 3.75,
+      "Desc_HighSpeedConnector_C": 5.625,
+      "Desc_Plastic_C": 52.5
+    },
+    "products": {
+      "Desc_ComputerSuper_C": 1.875
+    }
+  },
+  "Recipe_AluminumCasing_C": {
+    "name": "Aluminum Casing",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 2.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumIngot_C": 90.0
+    },
+    "products": {
+      "Desc_AluminumCasing_C": 60.0
+    }
+  },
+  "Recipe_AluminumSheet_C": {
+    "name": "Alclad Aluminum Sheet",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumIngot_C": 30.0,
+      "Desc_CopperIngot_C": 10.0
+    },
+    "products": {
+      "Desc_AluminumPlate_C": 30.0
+    }
+  },
+  "Recipe_IngotAluminum_C": {
+    "name": "Aluminum Ingot",
+    "machine": "Build_FoundryMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumScrap_C": 90.0,
+      "Desc_Silica_C": 75.0
+    },
+    "products": {
+      "Desc_AluminumIngot_C": 60.0
+    }
+  },
+  "Recipe_AluminaSolution_C": {
+    "name": "Alumina Solution",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreBauxite_C": 120.0,
+      "Desc_Water_C": 180.0
+    },
+    "products": {
+      "Desc_AluminaSolution_C": 120.0,
+      "Desc_Silica_C": 50.0
+    }
+  },
+  "Recipe_AluminumScrap_C": {
+    "name": "Aluminum Scrap",
+    "machine": "Build_OilRefinery_C",
+    "time": 1.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminaSolution_C": 240.0,
+      "Desc_Coal_C": 120.0
+    },
+    "products": {
+      "Desc_AluminumScrap_C": 360.0,
+      "Desc_Water_C": 120.0
+    }
+  },
+  "Recipe_RadioControlUnit_C": {
+    "name": "Radio Control Unit",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 48.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AluminumCasing_C": 40.0,
+      "Desc_CrystalOscillator_C": 1.25,
+      "Desc_Computer_C": 2.5
+    },
+    "products": {
+      "Desc_ModularFrameLightweight_C": 2.5
+    }
+  },
+  "Recipe_FluidCanister_C": {
+    "name": "Empty Canister",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Plastic_C": 30.0
+    },
+    "products": {
+      "Desc_FluidCanister_C": 60.0
+    }
+  },
+  "Recipe_LiquidBiofuel_C": {
+    "name": "Liquid Biofuel",
+    "machine": "Build_OilRefinery_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Biofuel_C": 90.0,
+      "Desc_Water_C": 45.0
+    },
+    "products": {
+      "Desc_LiquidBiofuel_C": 60.0
+    }
+  },
+  "Recipe_Computer_C": {
+    "name": "Computer",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CircuitBoard_C": 10.0,
+      "Desc_Cable_C": 20.0,
+      "Desc_Plastic_C": 40.0
+    },
+    "products": {
+      "Desc_Computer_C": 2.5
+    }
+  },
+  "Recipe_ModularFrameHeavy_C": {
+    "name": "Heavy Modular Frame",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 30.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_ModularFrame_C": 10.0,
+      "Desc_SteelPipe_C": 40.0,
+      "Desc_SteelPlateReinforced_C": 10.0,
+      "Desc_IronScrew_C": 240.0
+    },
+    "products": {
+      "Desc_ModularFrameHeavy_C": 2.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_4_C": {
+    "name": "Modular Engine",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Motor_C": 2.0,
+      "Desc_Rubber_C": 15.0,
+      "Desc_SpaceElevatorPart_1_C": 2.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_4_C": 1.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_5_C": {
+    "name": "Adaptive Control Unit",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_3_C": 5.0,
+      "Desc_CircuitBoard_C": 5.0,
+      "Desc_ModularFrameHeavy_C": 1.0,
+      "Desc_Computer_C": 2.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_5_C": 1.0
+    }
+  },
+  "Recipe_GunpowderMK2_C": {
+    "name": "Smokeless Powder",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Gunpowder_C": 20.0,
+      "Desc_HeavyOilResidue_C": 10.0
+    },
+    "products": {
+      "Desc_GunpowderMK2_C": 20.0
+    }
+  },
+  "Recipe_HighSpeedConnector_C": {
+    "name": "High-Speed Connector",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 16.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HighSpeedWire_C": 210.0,
+      "Desc_Cable_C": 37.5,
+      "Desc_CircuitBoard_C": 3.75
+    },
+    "products": {
+      "Desc_HighSpeedConnector_C": 3.75
+    }
+  },
+  "Recipe_Gunpowder_C": {
+    "name": "Black Powder",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Coal_C": 15.0,
+      "Desc_Sulfur_C": 15.0
+    },
+    "products": {
+      "Desc_Gunpowder_C": 30.0
+    }
+  },
+  "Recipe_ModularFrame_C": {
+    "name": "Modular Frame",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronPlateReinforced_C": 3.0,
+      "Desc_IronRod_C": 12.0
+    },
+    "products": {
+      "Desc_ModularFrame_C": 2.0
+    }
+  },
+  "Recipe_Rotor_C": {
+    "name": "Rotor",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 15.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronRod_C": 20.0,
+      "Desc_IronScrew_C": 100.0
+    },
+    "products": {
+      "Desc_Rotor_C": 4.0
+    }
+  },
+  "Recipe_CopperSheet_C": {
+    "name": "Copper Sheet",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperIngot_C": 20.0
+    },
+    "products": {
+      "Desc_CopperSheet_C": 10.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_1_C": {
+    "name": "Smart Plating",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 30.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_IronPlateReinforced_C": 2.0,
+      "Desc_Rotor_C": 2.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_1_C": 2.0
+    }
+  },
+  "Recipe_Fabric_C": {
+    "name": "Fabric",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Mycelia_C": 15.0,
+      "Desc_GenericBiomass_C": 75.0
+    },
+    "products": {
+      "Desc_Fabric_C": 15.0
+    }
+  },
+  "Recipe_Biofuel_C": {
+    "name": "Solid Biofuel",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_GenericBiomass_C": 120.0
+    },
+    "products": {
+      "Desc_Biofuel_C": 60.0
+    }
+  },
+  "Recipe_AILimiter_C": {
+    "name": "AI Limiter",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperSheet_C": 25.0,
+      "Desc_HighSpeedWire_C": 100.0
+    },
+    "products": {
+      "Desc_CircuitBoardHighSpeed_C": 5.0
+    }
+  },
+  "Recipe_CartridgeChaos_C": {
+    "name": "Turbo Rifle Ammo",
+    "machine": "Build_Blender_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CartridgeStandard_C": 125.0,
+      "Desc_AluminumCasing_C": 15.0,
+      "Desc_LiquidTurboFuel_C": 15.0
+    },
+    "products": {
+      "Desc_CartridgeChaos_C": 250.0
+    }
+  },
+  "Recipe_CartridgeChaos_Packaged_C": {
+    "name": "Turbo Rifle Ammo",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CartridgeStandard_C": 125.0,
+      "Desc_AluminumCasing_C": 15.0,
+      "Desc_TurboFuel_C": 15.0
+    },
+    "products": {
+      "Desc_CartridgeChaos_C": 250.0
+    }
+  },
+  "Recipe_CartridgeSmart_C": {
+    "name": "Homing Rifle Ammo",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CartridgeStandard_C": 50.0,
+      "Desc_HighSpeedConnector_C": 2.5
+    },
+    "products": {
+      "Desc_CartridgeSmartProjectile_C": 25.0
+    }
+  },
+  "Recipe_Rebar_Stunshot_C": {
+    "name": "Stun Rebar",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpikedRebar_C": 10.0,
+      "Desc_HighSpeedWire_C": 50.0
+    },
+    "products": {
+      "Desc_Rebar_Stunshot_C": 10.0
+    }
+  },
+  "Recipe_Rebar_Spreadshot_C": {
+    "name": "Shatter Rebar",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpikedRebar_C": 10.0,
+      "Desc_QuartzCrystal_C": 15.0
+    },
+    "products": {
+      "Desc_Rebar_Spreadshot_C": 5.0
+    }
+  },
+  "Recipe_Rebar_Explosive_C": {
+    "name": "Explosive Rebar",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpikedRebar_C": 10.0,
+      "Desc_GunpowderMK2_C": 10.0,
+      "Desc_SteelPipe_C": 10.0
+    },
+    "products": {
+      "Desc_Rebar_Explosive_C": 5.0
+    }
+  },
+  "Recipe_FilterHazmat_C": {
+    "name": "Iodine-Infused Filter",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 16.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Filter_C": 3.75,
+      "Desc_HighSpeedWire_C": 30.0,
+      "Desc_AluminumCasing_C": 3.75
+    },
+    "products": {
+      "Desc_HazmatFilter_C": 3.75
+    }
+  },
+  "Recipe_NobeliskShockwave_C": {
+    "name": "Pulse Nobelisk",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NobeliskExplosive_C": 5.0,
+      "Desc_CrystalOscillator_C": 1.0
+    },
+    "products": {
+      "Desc_NobeliskShockwave_C": 5.0
+    }
+  },
+  "Recipe_NobeliskGas_C": {
+    "name": "Gas Nobelisk",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NobeliskExplosive_C": 5.0,
+      "Desc_GenericBiomass_C": 50.0
+    },
+    "products": {
+      "Desc_NobeliskGas_C": 5.0
+    }
+  },
+  "Recipe_NobeliskCluster_C": {
+    "name": "Cluster Nobelisk",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NobeliskExplosive_C": 7.5,
+      "Desc_GunpowderMK2_C": 10.0
+    },
+    "products": {
+      "Desc_NobeliskCluster_C": 2.5
+    }
+  },
+  "Recipe_FilterGasMask_C": {
+    "name": "Gas Filter",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Fabric_C": 15.0,
+      "Desc_Coal_C": 30.0,
+      "Desc_IronPlate_C": 15.0
+    },
+    "products": {
+      "Desc_Filter_C": 7.5
+    }
+  },
+  "Recipe_Cartridge_C": {
+    "name": "Rifle Ammo",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_CopperSheet_C": 15.0,
+      "Desc_GunpowderMK2_C": 10.0
+    },
+    "products": {
+      "Desc_CartridgeStandard_C": 75.0
+    }
+  },
+  "Recipe_NobeliskNuke_C": {
+    "name": "Nuke Nobelisk",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 120.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_NobeliskExplosive_C": 2.5,
+      "Desc_UraniumCell_C": 10.0,
+      "Desc_GunpowderMK2_C": 5.0,
+      "Desc_CircuitBoardHighSpeed_C": 3.0
+    },
+    "products": {
+      "Desc_NobeliskNuke_C": 0.5
+    }
+  },
+  "Recipe_PowerCrystalShard_3_C": {
+    "name": "Power Shard (5)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Crystal_mk3_C": 2.5
+    },
+    "products": {
+      "Desc_CrystalShard_C": 12.5
+    }
+  },
+  "Recipe_PowerCrystalShard_2_C": {
+    "name": "Power Shard (2)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 12.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Crystal_mk2_C": 5.0
+    },
+    "products": {
+      "Desc_CrystalShard_C": 10.0
+    }
+  },
+  "Recipe_PowerCrystalShard_1_C": {
+    "name": "Power Shard (1)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 8.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Crystal_C": 7.5
+    },
+    "products": {
+      "Desc_CrystalShard_C": 7.5
+    }
+  },
+  "Recipe_Biomass_Mycelia_C": {
+    "name": "Biomass (Mycelia)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Mycelia_C": 15.0
+    },
+    "products": {
+      "Desc_GenericBiomass_C": 150.0
+    }
+  },
+  "Recipe_IngotCaterium_C": {
+    "name": "Caterium Ingot",
+    "machine": "Build_SmelterMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_OreGold_C": 45.0
+    },
+    "products": {
+      "Desc_GoldIngot_C": 15.0
+    }
+  },
+  "Recipe_AlienPowerFuel_C": {
+    "name": "Alien Power Matrix",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SAMFluctuator_C": 12.5,
+      "Desc_CrystalShard_C": 7.5,
+      "Desc_QuantumOscillator_C": 7.5,
+      "Desc_QuantumEnergy_C": 60.0
+    },
+    "products": {
+      "Desc_AlienPowerFuel_C": 2.5,
+      "Desc_DarkEnergy_C": 60.0
+    }
+  },
+  "Recipe_Protein_Stinger_C": {
+    "name": "Stinger Protein",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_StingerParts_C": 20.0
+    },
+    "products": {
+      "Desc_AlienProtein_C": 20.0
+    }
+  },
+  "Recipe_Protein_Crab_C": {
+    "name": "Hatcher Protein",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HatcherParts_C": 20.0
+    },
+    "products": {
+      "Desc_AlienProtein_C": 20.0
+    }
+  },
+  "Recipe_AlienDNACapsule_C": {
+    "name": "Alien DNA Capsule",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AlienProtein_C": 10.0
+    },
+    "products": {
+      "Desc_AlienDNACapsule_C": 10.0
+    }
+  },
+  "Recipe_Biomass_AlienProtein_C": {
+    "name": "Biomass (Alien Protein)",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 4.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_AlienProtein_C": 15.0
+    },
+    "products": {
+      "Desc_GenericBiomass_C": 1500.0
+    }
+  },
+  "Recipe_Protein_Spitter_C": {
+    "name": "Spitter Protein",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpitterParts_C": 20.0
+    },
+    "products": {
+      "Desc_AlienProtein_C": 20.0
+    }
+  },
+  "Recipe_Protein_Hog_C": {
+    "name": "Hog Protein",
+    "machine": "Build_ConstructorMk1_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_HogParts_C": 20.0
+    },
+    "products": {
+      "Desc_AlienProtein_C": 20.0
+    }
+  },
+  "Recipe_Ficsonium_C": {
+    "name": "Ficsonium",
+    "machine": "Build_HadronCollider_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_PlutoniumWaste_C": 10.0,
+      "Desc_SingularityCell_C": 10.0,
+      "Desc_DarkEnergy_C": 200.0
+    },
+    "products": {
+      "Desc_Ficsonium_C": 10.0
+    }
+  },
+  "Recipe_FicsoniumFuelRod_C": {
+    "name": "Ficsonium Fuel Rod",
+    "machine": "Build_QuantumEncoder_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Ficsonium_C": 5.0,
+      "Desc_ElectromagneticControlRod_C": 5.0,
+      "Desc_FicsiteMesh_C": 100.0,
+      "Desc_QuantumEnergy_C": 50.0
+    },
+    "products": {
+      "Desc_FicsoniumFuelRod_C": 2.5,
+      "Desc_DarkEnergy_C": 50.0
+    }
+  },
+  "Recipe_SingularityCell_C": {
+    "name": "Singularity Cell",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_9_C": 1.0,
+      "Desc_DarkMatter_C": 20.0,
+      "Desc_IronPlate_C": 100.0,
+      "Desc_Cement_C": 200.0
+    },
+    "products": {
+      "Desc_SingularityCell_C": 10.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_11_C": {
+    "name": "Ballistic Warp Drive",
+    "machine": "Build_ManufacturerMk1_C",
+    "time": 60.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_8_C": 1.0,
+      "Desc_SingularityCell_C": 5.0,
+      "Desc_QuantumOscillator_C": 2.0,
+      "Desc_DarkMatter_C": 40.0
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_11_C": 1.0
+    }
+  },
+  "Recipe_Battery_C": {
+    "name": "Battery",
+    "machine": "Build_Blender_C",
+    "time": 3.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SulfuricAcid_C": 50.0,
+      "Desc_AluminaSolution_C": 40.0,
+      "Desc_AluminumCasing_C": 20.0
+    },
+    "products": {
+      "Desc_Battery_C": 20.0,
+      "Desc_Water_C": 30.0
+    }
+  },
+  "Recipe_SulfuricAcid_C": {
+    "name": "Sulfuric Acid",
+    "machine": "Build_OilRefinery_C",
+    "time": 6.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_Sulfur_C": 50.0,
+      "Desc_Water_C": 50.0
+    },
+    "products": {
+      "Desc_SulfuricAcid_C": 50.0
+    }
+  },
+  "Recipe_SpaceElevatorPart_7_C": {
+    "name": "Assembly Director System",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 80.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_SpaceElevatorPart_5_C": 1.5,
+      "Desc_ComputerSuper_C": 0.75
+    },
+    "products": {
+      "Desc_SpaceElevatorPart_7_C": 0.75
+    }
+  },
+  "Recipe_Fireworks_01_C": {
+    "name": "Sweet Fireworks",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBranch_C": 15.0,
+      "Desc_CandyCane_C": 7.5
+    },
+    "products": {
+      "Desc_Fireworks_Projectile_01_C": 2.5
+    }
+  },
+  "Recipe_Fireworks_02_C": {
+    "name": "Fancy Fireworks",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBranch_C": 10.0,
+      "Desc_XmasBow_C": 7.5
+    },
+    "products": {
+      "Desc_Fireworks_Projectile_02_C": 2.5
+    }
+  },
+  "Recipe_Fireworks_03_C": {
+    "name": "Sparkly Fireworks",
+    "machine": "Build_AssemblerMk1_C",
+    "time": 24.0,
+    "alternate": false,
+    "ingredients": {
+      "Desc_XmasBranch_C": 7.5,
+      "Desc_Snow_C": 5.0
+    },
+    "products": {
+      "Desc_Fireworks_Projectile_03_C": 2.5
+    }
+  }
+}
