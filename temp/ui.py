@@ -8,7 +8,7 @@ import multiprocessing
 
 from satisfactory_calc.logistics import BELT_TIERS, PIPE_TIERS, compute_logistics
 
-from satisfactory_calc.model import (
+from satisfactory_calc.core.model import (
     DEFAULT_UNLIMITED_INPUTS,
     MAP_RESOURCES_LIMITS,
     GameData,

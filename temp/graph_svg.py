@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 from satisfactory_calc.logistics import format_line_badge, is_fluid_item
 
-from satisfactory_calc.model import GameData, get_item_unit
+from satisfactory_calc.core.model import GameData, get_item_unit
 
 # --- Constantes géométriques ---
 NODE_W = 196.0

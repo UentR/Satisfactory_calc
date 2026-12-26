@@ -4,7 +4,7 @@ import math
 from collections import defaultdict
 from typing import Callable
 
-from satisfactory_calc.model import GameData
+from satisfactory_calc.core.model import GameData
 
 # Capacités officielles Satisfactory 1.0 (items/min ou m³/min)
 BELT_TIERS: dict[str, tuple[str, float]] = {
