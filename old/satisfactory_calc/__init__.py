@@ -1,1 +1,0 @@
-"""Satisfactory Production Optimizer."""

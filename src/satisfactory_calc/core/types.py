@@ -27,6 +27,8 @@ class RecipeFilter:
     excluded_machines: set[str] = field(default_factory=set)
     excluded_recipes: set[str] = field(default_factory=set)
     allowed_generators: set[str] | None = None
+    max_somersloops: int = 0
+    sloop_max_clock: float = 2.5
 
 
 @dataclass
@@ -43,3 +45,5 @@ class OptimizationResult:
     sink_points_per_min: float
     activities_used: list[dict] = field(default_factory=list)
     input_overflow: dict[str, float] = field(default_factory=dict)
+    somersloops_used: int = 0
+    sloop_machines: dict[str, int] = field(default_factory=dict)

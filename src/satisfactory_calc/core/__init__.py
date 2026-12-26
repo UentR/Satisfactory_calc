@@ -8,6 +8,11 @@ from satisfactory_calc.core.constants import (
     SAVES_DIR,
     get_clean_data_dir,
     get_saves_dir,
+    MAP_MAX_SOMERSLOOPS,
+    get_machine_somersloop_slots,
+    get_machine_power_spec,
+    split_machine_clocks,
+    estimate_step_power_mw,
 )
 from satisfactory_calc.core.data_loader import (
     get_item_unit,
@@ -52,6 +57,11 @@ __all__ = [
     "SAVES_DIR",
     "get_clean_data_dir",
     "get_saves_dir",
+    "MAP_MAX_SOMERSLOOPS",
+    "get_machine_somersloop_slots",
+    "get_machine_power_spec",
+    "split_machine_clocks",
+    "estimate_step_power_mw",
     # types
     "GameData",
     "OptimizationResult",

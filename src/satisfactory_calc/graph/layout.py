@@ -259,27 +259,61 @@ def build_layout(
                 sort_name=r_name.lower(),
             )
         else:
-            low = m_name.lower()
-            if "smelter" in low or "foundry" in low:
-                fill, stroke = "#26251c", "#eab308"
-            elif "refinery" in low or "blender" in low or "packager" in low:
-                fill, stroke = "#241e29", "#ab47bc"
+            sloops_here = int(step.get("somersloops_used", 0))
+            if sloops_here > 0:
+                sloop_k = int(step.get("somersloops_per_machine", 0))
+                sloop_slots = int(step.get("somersloop_slots", 0))
+                out_mult = float(step.get("output_mult", 1.0))
+                max_clock = float(step.get("max_clock", 1.0))
+                phys_m = int(step.get("physical_machines", 0))
+                est_mw = float(step.get("est_power_mw", 0.0))
+
+                title_txt = (
+                    f"{phys_m}× {m_name} (eq. {fmt(step['machines'], 2)})"
+                    if max_clock > 1.0 + 1e-6
+                    else f"x{fmt(step['machines'], 4)} {m_name}"
+                )
+                sloop_lbl = "Sloop" if sloops_here == 1 else "Sloops"
+                n = Node(
+                    key=f"ACT::{step_id}",
+                    node_idx=node_counter,
+                    dom_id=f"STEP_{step_counter}",
+                    col=col_idx,
+                    kind="step",
+                    clickable=True,
+                    fill="#2b1c34",
+                    stroke="#d946ef",
+                    tag_text=f"AMPLIFIÉ ×{fmt(out_mult, 2)}",
+                    tag_color="#f0abfc",
+                    title_lines=wrap_text(title_txt, 23, 2),
+                    sub_lines=wrap_text(f"({r_name}){cycle_badge}", 25, 2),
+                    extra_text=f"{sloops_here} {sloop_lbl} ({sloop_k}/{sloop_slots}) • ~{est_mw:.0f} MW",
+                    extra_color="#e879f9",
+                    sort_group=0,
+                    sort_name=r_name.lower(),
+                )
             else:
-                fill, stroke = "#24211e", "#fb8c00"
-            n = Node(
-                key=f"ACT::{step_id}",
-                node_idx=node_counter,
-                dom_id=f"STEP_{step_counter}",
-                col=col_idx,
-                kind="step",
-                clickable=True,
-                fill=fill,
-                stroke=stroke,
-                title_lines=wrap_text(f"x{fmt(step['machines'], 4)} {m_name}", 23, 2),
-                sub_lines=wrap_text(f"({r_name}){cycle_badge}", 25, 2),
-                sort_group=0,
-                sort_name=r_name.lower(),
-            )
+                low = m_name.lower()
+                if "smelter" in low or "foundry" in low:
+                    fill, stroke = "#26251c", "#eab308"
+                elif "refinery" in low or "blender" in low or "packager" in low:
+                    fill, stroke = "#241e29", "#ab47bc"
+                else:
+                    fill, stroke = "#24211e", "#fb8c00"
+                n = Node(
+                    key=f"ACT::{step_id}",
+                    node_idx=node_counter,
+                    dom_id=f"STEP_{step_counter}",
+                    col=col_idx,
+                    kind="step",
+                    clickable=True,
+                    fill=fill,
+                    stroke=stroke,
+                    title_lines=wrap_text(f"x{fmt(step['machines'], 4)} {m_name}", 23, 2),
+                    sub_lines=wrap_text(f"({r_name}){cycle_badge}", 25, 2),
+                    sort_group=0,
+                    sort_name=r_name.lower(),
+                )
 
         cols[n.col].append(n)
         node_by_key[n.key] = n

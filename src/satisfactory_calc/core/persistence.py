@@ -5,14 +5,19 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from satisfactory_calc.core.activities import build_activities
-from satisfactory_calc.core.constants import SAVES_DIR
+from satisfactory_calc.core.activities import build_activities, make_recipe_activity
+from satisfactory_calc.core.constants import SAVES_DIR, get_machine_somersloop_slots
 from satisfactory_calc.core.types import GameData, OptimizationResult, RecipeFilter
 
 
 def serialize_result(res: OptimizationResult | None) -> dict | None:
     if res is None:
         return None
+    sloop_clocks = [
+        float(a.get("max_clock", 2.5))
+        for a in res.activities_used
+        if int(a.get("somersloops_per_machine", 0)) > 0
+    ]
     return {
         "success": res.success,
         "status": res.status,
@@ -25,22 +30,71 @@ def serialize_result(res: OptimizationResult | None) -> dict | None:
         "total_machines": res.total_machines,
         "sink_points_per_min": res.sink_points_per_min,
         "input_overflow": res.input_overflow,
+        "somersloops_used": res.somersloops_used,
+        "sloop_machines": res.sloop_machines,
+        "sloop_max_clock": sloop_clocks[0] if sloop_clocks else 2.5,
     }
 
 
-def deserialize_result(payload: dict | None, data: GameData) -> OptimizationResult | None:
+def deserialize_result(
+    payload: dict | None,
+    data: GameData,
+    sloop_max_clock: float | None = None,
+) -> OptimizationResult | None:
     if not payload:
         return None
+    eff_clock = float(
+        sloop_max_clock
+        if sloop_max_clock is not None
+        else payload.get("sloop_max_clock", 2.5)
+    )
     # Catalogue complet en fallback pour garantir la reconstruction de n'importe quelle sauvegarde
     all_acts = build_activities(
         data,
         RecipeFilter(allow_alternates=True, allow_packaging=True, allow_converter=True),
     )
+
+    # Reconstruire les variantes amplifiées (__SLOOP_k ou __SLOOP) présentes dans la sauvegarde
+    recipe_rates = dict(payload.get("recipe_rates", {}))
+    existing_ids = {a["id"] for a in all_acts}
+    all_recipes = {
+        **data.recipes_standard,
+        **data.recipes_alternate,
+        **data.recipes_packaging,
+    }
+    for aid in recipe_rates:
+        if aid in existing_ids:
+            continue
+        match = re.match(r"^(.*)__SLOOP(?:_(\d+))?$", aid)
+        if not match:
+            continue
+        base_rid = match.group(1)
+        r = all_recipes.get(base_rid)
+        if r is None:
+            continue
+        slots = get_machine_somersloop_slots(r.get("machine", ""))
+        if slots <= 0:
+            continue
+        k = int(match.group(2)) if match.group(2) is not None else slots
+        k = max(1, min(slots, k))
+        all_acts.append(
+            make_recipe_activity(
+                base_rid,
+                r,
+                data,
+                sloop_k=k,
+                sloop_slots=slots,
+                sloop_max_clock=eff_clock,
+                lp_continuous_twin=(match.group(2) is None),
+            )
+        )
+        existing_ids.add(aid)
+
     return OptimizationResult(
         success=bool(payload.get("success", False)),
         status=str(payload.get("status", "")),
         objective_value=payload.get("objective_value"),
-        recipe_rates=dict(payload.get("recipe_rates", {})),
+        recipe_rates=recipe_rates,
         generator_rates=dict(payload.get("generator_rates", {})),
         inputs_used=dict(payload.get("inputs_used", {})),
         outputs_produced=dict(payload.get("outputs_produced", {})),
@@ -49,6 +103,8 @@ def deserialize_result(payload: dict | None, data: GameData) -> OptimizationResu
         sink_points_per_min=float(payload.get("sink_points_per_min", 0.0)),
         activities_used=all_acts,
         input_overflow=dict(payload.get("input_overflow", {})),
+        somersloops_used=int(payload.get("somersloops_used", 0)),
+        sloop_machines={k: int(v) for k, v in payload.get("sloop_machines", {}).items()},
     )
 
 
@@ -105,7 +161,12 @@ def load_project(stem: str, data: GameData, saves_dir: Path = SAVES_DIR) -> dict
     if not path.exists():
         raise FileNotFoundError(f"Sauvegarde introuvable : {stem}")
     raw = json.loads(path.read_text(encoding="utf-8"))
-    raw["result_obj"] = deserialize_result(raw.get("result"), data)
+    saved_clock = raw.get("state", {}).get("sloop_max_clock")
+    raw["result_obj"] = deserialize_result(
+        raw.get("result"),
+        data,
+        sloop_max_clock=float(saved_clock) if saved_clock is not None else None,
+    )
     return raw
 
 

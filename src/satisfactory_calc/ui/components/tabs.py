@@ -109,6 +109,8 @@ def build_tabs(
                     {"name": "remaining_ceil", "label": "Restant à poser", "field": "remaining_ceil", "align": "right", "sortable": True},
                     {"name": "remaining_exact", "label": "Restant (100%)", "field": "remaining_exact", "align": "right", "sortable": True},
                     {"name": "ceil_count", "label": "Total (entier)", "field": "ceil_count", "align": "right", "sortable": True},
+                    {"name": "somersloops", "label": "Sloops", "field": "somersloops", "align": "right", "sortable": True},
+                    {"name": "est_power_mw", "label": "Conso est. (MW)", "field": "est_power_mw", "align": "right", "sortable": True},
                     {"name": "details", "label": "Détail (✓ fait, ↳ inclus)", "field": "details", "align": "left"},
                 ],
                 rows=[],
@@ -176,18 +178,24 @@ def render_tree_list(
                 sid = s["id"]
                 is_done = sid in view["valid_done"]
                 is_hidden = sid in view["hidden_step_ids"]
+                sloops_here = int(s.get("somersloops_used", 0))
+                max_clock = float(s.get("max_clock", 1.0))
+                phys_m = int(s.get("physical_machines", math.ceil(s["machines"] - 1e-9)))
+                est_mw = float(s.get("est_power_mw", 0.0))
 
                 card_cls = "w-full p-3 border rounded "
                 if is_done:
                     card_cls += "bg-[#1a2e20] border-green-600"
                 elif is_hidden:
                     card_cls += "bg-[#232323] border-[#333] opacity-55"
+                elif sloops_here > 0:
+                    card_cls += "bg-[#251c2c] border-purple-500"
                 else:
                     card_cls += "sat-card"
 
                 with ui.card().classes(card_cls):
                     with ui.row().classes("w-full items-center justify-between no-wrap"):
-                        with ui.row().classes("items-center gap-2"):
+                        with ui.row().classes("items-center gap-2 flex-wrap"):
                             ui.checkbox(
                                 value=is_done,
                                 on_change=lambda _, step_id=sid: on_toggle_step_done(step_id),
@@ -201,14 +209,24 @@ def render_tree_list(
                             lbl = ui.label(title).classes("font-semibold text-sm")
                             if is_done:
                                 lbl.classes("text-green-300")
+                            if sloops_here > 0:
+                                k_sl = int(s.get("somersloops_per_machine", 0))
+                                slots_sl = int(s.get("somersloop_slots", 0))
+                                mult_sl = float(s.get("output_mult", 1.0))
+                                sl_word = "sloop" if sloops_here == 1 else "sloops"
+                                ui.badge(
+                                    f"×{fmt_num(mult_sl, 2)} • {sloops_here} {sl_word} ({k_sl}/{slots_sl})",
+                                    color="purple-8",
+                                ).props("dense")
 
+                        mw_txt = f" • ~{fmt_num(est_mw, 1)} MW" if est_mw > 0 else ""
                         status_txt = (
                             "Fait ✓"
                             if is_done
                             else (
                                 "Inclus en amont ↳"
                                 if is_hidden
-                                else f"{math.ceil(s['machines'] - 1e-9)} bât. ({format_clock_split(s['machines'])})"
+                                else f"{phys_m} bât. ({format_clock_split(s['machines'], max_clock)}){mw_txt}"
                             )
                         )
                         ui.label(status_txt).classes("text-xs text-gray-300")
@@ -221,11 +239,10 @@ def render_tree_list(
                             outs = ", ".join(f"{k}: {v}" for k, v in s["outputs"].items())
                             ui.label(f"Sorties : {outs}")
 
-
 def build_buildings_rows(plan: dict, view: dict) -> list[dict]:
     """
     Prépare les lignes de la table Buildings en préservant les préfixes
-    ✓ (fait) et ↳ (inclus en amont) avec le détail des réglages d'horloge.
+    ✓ (fait) et ↳ (inclus en amont) avec le détail des réglages d'horloge et Somersloops.
     """
     valid_done: set[str] = view["valid_done"]
     hidden_step_ids: set[str] = view["hidden_step_ids"]
@@ -235,14 +252,23 @@ def build_buildings_rows(plan: dict, view: dict) -> list[dict]:
         sid = s["id"]
         prefix = "✓ " if sid in valid_done else ("↳ " if sid in hidden_step_ids else "")
         m_name = s["machine_name"]
+        clock_txt = format_clock_split(s["machines"], float(s.get("max_clock", 1.0)))
+        sloops_here = int(s.get("somersloops_used", 0))
+        sl_tag = (
+            f" (×{fmt_num(float(s.get('output_mult', 1.0)), 2)}, {sloops_here} sloops)"
+            if sloops_here > 0
+            else ""
+        )
         details_by_machine.setdefault(m_name, []).append(
-            f"{prefix}{s['name']} [{format_clock_split(s['machines'])}]"
+            f"{prefix}{s['name']} [{clock_txt}]{sl_tag}"
         )
 
     rows: list[dict] = []
     for row in view.get("buildings_table", plan["buildings_table"]):
         r_copy = dict(row)
         r_copy["exact_count"] = fmt_num(float(row["exact_count"]), 4)
+        r_copy["somersloops"] = int(row.get("somersloops", 0))
+        r_copy["est_power_mw"] = round(float(row.get("est_power_mw", 0.0)), 1)
         if row["machine"] in details_by_machine:
             r_copy["details"] = "  •  ".join(details_by_machine[row["machine"]])
         rows.append(r_copy)

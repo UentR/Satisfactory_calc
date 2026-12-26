@@ -7,7 +7,10 @@ from typing import Literal
 import numpy as np
 from scipy.optimize import linprog
 
-from satisfactory_calc.core.activities import build_activities
+from satisfactory_calc.core.activities import (
+    build_activities,
+    expand_activities_for_sloop_milp,
+)
 from satisfactory_calc.core.cleanup import cleanup_solution
 from satisfactory_calc.core.constants import DEFAULT_UNLIMITED_INPUTS
 from satisfactory_calc.core.data_loader import (
@@ -35,6 +38,7 @@ def _compute_zero_surplus_items(
     if excluded_items:
         zero -= excluded_items
     return zero or None
+
 
 def _compute_milp_zero_surplus_items(
     data: GameData,
@@ -82,18 +86,25 @@ def _get_fluid_packager_indices(
             indices.add(j)
     return indices
 
+
 def _apply_cont_window(
     lp_cand: dict,
     cand_activities: list[dict],
     cont_rates: dict[str, float],
+    sloop_candidates: set[str] | None = None,
     margin_abs: float = 5.0,
     margin_rel: float = 0.10,
 ) -> dict:
     lp_win = dict(lp_cand)
     bounds = list(lp_cand["bounds"])
     cont_act = lp_cand.get("continuous_act_indices", set())
+    sloop_set = sloop_candidates or set()
     for j, act in enumerate(cand_activities):
         if j in cont_act:
+            continue
+        if int(act.get("somersloops_per_machine", 0)) > 0:
+            continue
+        if act.get("base_recipe_id", act["id"]) in sloop_set:
             continue
         x0 = cont_rates.get(act["id"])
         if x0 is None:
@@ -108,12 +119,92 @@ def _apply_cont_window(
     lp_win["bounds"] = bounds
     return lp_win
 
+
+def _cap_sloop_bounds_for_cleanup(
+    lp_struct: dict,
+    activities: list[dict],
+    x_vec: np.ndarray,
+    sloop_machines: dict[str, int] | None = None,
+) -> dict:
+    """
+    Plafonne les bornes supérieures des activités sloopées avant cleanup_solution
+    pour garantir qu'aucun Somersloop supplémentaire ne puisse être consommé.
+    """
+    lp_capped = dict(lp_struct)
+    bounds = list(lp_struct["bounds"])
+    for j, act in enumerate(activities):
+        if int(act.get("somersloops_per_machine", 0)) <= 0:
+            continue
+        lo, hi = bounds[j]
+        if sloop_machines is not None:
+            m_cnt = int(sloop_machines.get(act["id"], 0))
+            cap = float(act.get("max_clock", 1.0)) * m_cnt
+        else:
+            cap = max(0.0, float(x_vec[j]))
+        new_hi = min(float(hi), cap) if hi is not None else cap
+        bounds[j] = (lo, max(float(lo), new_hi))
+    lp_capped["bounds"] = bounds
+    return lp_capped
+
+
+def _select_milp_sets(
+    activities: list[dict],
+    cont_result: OptimizationResult,
+    rf: RecipeFilter,
+    lp_res=None,
+    extra_top_k: int = 10,
+) -> tuple[set[str], set[str]]:
+    """
+    Retourne (active_base_ids, sloop_candidates) à partir de la Passe 1 LP.
+    Inclut les recettes sloopées en LP + les `extra_top_k` meilleures recettes actives
+    au coût réduit minimal afin d'exploiter les derniers Somersloops en slots partiels.
+    """
+    act_by_id = {a["id"]: a for a in activities}
+    active_base_ids: set[str] = set()
+    sloop_candidates: set[str] = set()
+
+    for aid in cont_result.recipe_rates:
+        a = act_by_id.get(aid)
+        if not a:
+            continue
+        base_id = a.get("base_recipe_id", aid)
+        active_base_ids.add(base_id)
+        if int(a.get("somersloops_per_machine", 0)) > 0:
+            sloop_candidates.add(base_id)
+
+    active_base_ids.update(cont_result.generator_rates.keys())
+
+    if rf.max_somersloops > 0:
+        marginals = getattr(getattr(lp_res, "lower", None), "marginals", None)
+        if marginals is not None and len(marginals) >= len(activities):
+            scored = [
+                (float(marginals[j]), a.get("base_recipe_id", a["id"]))
+                for j, a in enumerate(activities)
+                if int(a.get("somersloops_per_machine", 0)) > 0
+                and a.get("base_recipe_id", a["id"]) in active_base_ids
+                and a.get("base_recipe_id", a["id"]) not in sloop_candidates
+            ]
+            for _, rid in sorted(scored)[:extra_top_k]:
+                sloop_candidates.add(rid)
+        elif not sloop_candidates:
+            # Fallback si les coûts réduits ne sont pas exposés
+            for a in activities:
+                base_id = a.get("base_recipe_id", a["id"])
+                if (
+                    int(a.get("somersloops_per_machine", 0)) > 0
+                    and base_id in active_base_ids
+                ):
+                    sloop_candidates.add(base_id)
+
+    return active_base_ids, sloop_candidates
+
+
 def _expand_activities_for_fluid_packaging(
     active_activities: list[dict],
     all_activities: list[dict],
     data: GameData,
 ) -> list[dict]:
-    """Ajoute les recettes Package (fluide -> solide) et contenants si le MILP réduit en a besoin."""
+    """Ajoute les recettes Package (fluide -> solide) et contenants sans écraser les variantes __SLOOP_k."""
     fluid_ids = get_fluid_items(data)
     active_ids = {a["id"] for a in active_activities}
     active_fluids = {
@@ -128,7 +219,11 @@ def _expand_activities_for_fluid_packaging(
     added_ids: set[str] = set()
     needed_containers: set[str] = set()
     for a in all_activities:
-        if a["id"] in active_ids or a["kind"] != "recipe":
+        if (
+            a["id"] in active_ids
+            or a["kind"] != "recipe"
+            or int(a.get("somersloops_per_machine", 0)) > 0
+        ):
             continue
         net = a["net_items"]
         consumes_active_fluid = any(i in active_fluids and v < 0 for i, v in net.items())
@@ -145,14 +240,19 @@ def _expand_activities_for_fluid_packaging(
 
     if needed_containers:
         for a in all_activities:
-            if a["id"] in active_ids or a["id"] in added_ids or a["kind"] != "recipe":
+            if (
+                a["id"] in active_ids
+                or a["id"] in added_ids
+                or a["kind"] != "recipe"
+                or int(a.get("somersloops_per_machine", 0)) > 0
+            ):
                 continue
             if any(i in needed_containers and v > 0 for i, v in a["net_items"].items()):
                 added_ids.add(a["id"])
 
     if not added_ids:
         return active_activities
-    return [a for a in all_activities if a["id"] in active_ids or a["id"] in added_ids]
+    return list(active_activities) + [a for a in all_activities if a["id"] in added_ids]
 
 
 def solve_target(
@@ -188,6 +288,7 @@ def solve_target(
         extra_items=set(),
         soft_inputs=use_soft,
         zero_surplus_items=zero_surplus,
+        max_somersloops=rf.max_somersloops,
     )
 
     def _make_target_c(lp_struct: dict) -> np.ndarray:
@@ -200,6 +301,11 @@ def solve_target(
         else:
             c_vec[: lp_struct["n_act"]] = 1.0
             c_vec[lp_struct["u_offset"] : lp_struct["e_offset"]] = 1e-4
+        # Micro-pénalité en Passe 1 pour ne pas gaspiller de sloops sans gain
+        for j, act in enumerate(lp_struct["activities"]):
+            sl_cost = float(act.get("sloop_cost_per_rate", 0.0))
+            if sl_cost > 0.0:
+                c_vec[j] += 1e-5 * sl_cost
         return c_vec
 
     c = _make_target_c(lp)
@@ -215,9 +321,14 @@ def solve_target(
     if not res.success or res.x is None:
         return extract_result(res, lp, activities, data, None)
 
+    lp_clean_cont = (
+        _cap_sloop_bounds_for_cleanup(lp, activities, res.x)
+        if rf.max_somersloops > 0
+        else lp
+    )
     x_cont_clean = cleanup_solution(
         x_vec=res.x,
-        lp=lp,
+        lp=lp_clean_cont,
         activities=activities,
         protected_items=protected,
         min_targets=targets,
@@ -229,17 +340,27 @@ def solve_target(
     cont_res_obj = SimpleNamespace(success=True, message=res.message, x=x_cont_clean, fun=cont_obj)
     cont_result = extract_result(cont_res_obj, lp, activities, data, cont_obj)
 
-    if not cont_result.success or machine_decimals is None:
+    active_base_ids, sloop_candidates = _select_milp_sets(
+        activities, cont_result, rf, lp_res=res
+    )
+    has_sloops = rf.max_somersloops > 0 and bool(sloop_candidates)
+    if not cont_result.success or (machine_decimals is None and not has_sloops):
+        return cont_result
+    if not active_base_ids:
         return cont_result
 
-    # --- Passe 2 : MILP facteur 10**machine_decimals sur les recettes actives ---
-    active_ids = set(cont_result.recipe_rates.keys()) | set(cont_result.generator_rates.keys())
-    if not active_ids:
-        return cont_result
-
+    # --- Passe 2 : MILP (quantification machine et/ou Somersloops discrets à slots partiels) ---
     def _run_target_milp(cand_activities: list[dict]):
-        milp_zero = _compute_milp_zero_surplus_items(data, rf, cand_activities, protected)
-        cont_idx = _get_fluid_packager_indices(cand_activities, data, rf)
+        milp_zero = (
+            _compute_milp_zero_surplus_items(data, rf, cand_activities, protected)
+            if machine_decimals is not None
+            else zero_surplus
+        )
+        cont_idx = (
+            _get_fluid_packager_indices(cand_activities, data, rf)
+            if machine_decimals is not None
+            else set()
+        )
         lp_cand = build_lp_structure(
             activities=cand_activities,
             input_bounds=input_bounds,
@@ -249,11 +370,14 @@ def solve_target(
             soft_inputs=use_soft,
             zero_surplus_items=milp_zero,
             continuous_act_indices=cont_idx,
+            max_somersloops=rf.max_somersloops,
         )
         c_cand = _make_target_c(lp_cand)
         return lp_cand, c_cand, solve_quantized_milp(lp_cand, c_cand, decimals=machine_decimals)
 
-    active_activities = [a for a in activities if a["id"] in active_ids]
+    active_activities = expand_activities_for_sloop_milp(
+        activities, active_base_ids, sloop_candidates, data, rf
+    )
     lp_red, c_red, milp_res = _run_target_milp(active_activities)
 
     if (
@@ -269,9 +393,16 @@ def solve_target(
     if not milp_res.success or milp_res.x is None:
         return extract_result(milp_res, lp_red, active_activities, data, None)
 
+    lp_clean_milp = (
+        _cap_sloop_bounds_for_cleanup(
+            lp_red, active_activities, milp_res.x, getattr(milp_res, "sloop_machines", {})
+        )
+        if has_sloops
+        else lp_red
+    )
     x_milp_clean = cleanup_solution(
         x_vec=milp_res.x,
-        lp=lp_red,
+        lp=lp_clean_milp,
         activities=active_activities,
         protected_items=protected,
         min_targets=targets,
@@ -304,7 +435,7 @@ def solve_maximize(
 ) -> OptimizationResult:
     """
     Maximise une combinaison d'items (`weights` ou Sink Points) et/ou de puissance (`power_weight`).
-    Inclut une passe anti-dégénérescence continue puis le nettoyage post-résolution (LP et MILP).
+    Inclut une passe anti-dégénérescence continue puis le MILP (quantification et/ou Somersloops).
     """
     rf = recipe_filter or RecipeFilter()
     min_targets = min_targets or {}
@@ -343,6 +474,7 @@ def solve_maximize(
         min_power_mw=min_power_mw,
         extra_items=set(obj_weights.keys()),
         zero_surplus_items=zero_surplus,
+        max_somersloops=rf.max_somersloops,
     )
 
     c1 = np.zeros(lp["n_vars"], dtype=float)
@@ -365,9 +497,13 @@ def solve_maximize(
 
     z_star = float(-res1.fun)
 
-    # Passe 2 continue anti-dégénérescence avec tolérance progressive si échec numérique
+    # Passe 2 continue anti-dégénérescence (évite aussi de gaspiller des sloops hors goulot)
     c2 = np.zeros(lp["n_vars"], dtype=float)
     c2[: lp["n_act"]] = 1.0
+    for j, act in enumerate(activities):
+        sl_cost = float(act.get("sloop_cost_per_rate", 0.0))
+        if sl_cost > 0.0:
+            c2[j] += 10.0 * sl_cost
     c2[lp["u_offset"] : lp["s_offset"]] = 1e-3
 
     lock_row = c1.reshape(1, -1)
@@ -392,9 +528,14 @@ def solve_maximize(
     fallback_used = best_res2 is None
     raw_cont = best_res2 if best_res2 is not None else res1
 
+    lp_clean_cont = (
+        _cap_sloop_bounds_for_cleanup(lp, activities, raw_cont.x)
+        if rf.max_somersloops > 0
+        else lp
+    )
     x_cont_clean = cleanup_solution(
         x_vec=raw_cont.x,
-        lp=lp,
+        lp=lp_clean_cont,
         activities=activities,
         protected_items=protected,
         min_targets=min_targets,
@@ -416,19 +557,30 @@ def solve_maximize(
         fun=-real_cont_obj,
     )
     cont_result = extract_result(cont_clean_obj, lp, activities, data, real_cont_obj)
-    if not cont_result.success or machine_decimals is None:
+
+    active_base_ids, sloop_candidates = _select_milp_sets(
+        activities, cont_result, rf, lp_res=res1
+    )
+    has_sloops = rf.max_somersloops > 0 and bool(sloop_candidates)
+    if not cont_result.success or (machine_decimals is None and not has_sloops):
+        return cont_result
+    if not active_base_ids:
         return cont_result
 
-    # --- Passe 2 : MILP facteur 10**machine_decimals sur les recettes actives ---
-    active_ids = set(cont_result.recipe_rates.keys()) | set(cont_result.generator_rates.keys())
-    if not active_ids:
-        return cont_result
-
+    # --- Passe 2 : MILP (quantification machine et/ou Somersloops discrets à slots partiels) ---
     cont_rates = {**cont_result.recipe_rates, **cont_result.generator_rates}
 
     def _run_max_milp(cand_activities: list[dict], use_window: bool):
-        milp_zero = _compute_milp_zero_surplus_items(data, rf, cand_activities, protected)
-        cont_idx = _get_fluid_packager_indices(cand_activities, data, rf)
+        milp_zero = (
+            _compute_milp_zero_surplus_items(data, rf, cand_activities, protected)
+            if machine_decimals is not None
+            else zero_surplus
+        )
+        cont_idx = (
+            _get_fluid_packager_indices(cand_activities, data, rf)
+            if machine_decimals is not None
+            else set()
+        )
         lp_cand = build_lp_structure(
             activities=cand_activities,
             input_bounds=input_bounds,
@@ -438,6 +590,7 @@ def solve_maximize(
             soft_inputs=False,
             zero_surplus_items=milp_zero,
             continuous_act_indices=cont_idx,
+            max_somersloops=rf.max_somersloops,
         )
         c_pure_cand = np.zeros(lp_cand["n_vars"], dtype=float)
         for item_id, w in obj_weights.items():
@@ -447,14 +600,19 @@ def solve_maximize(
             c_pure_cand[: lp_cand["n_act"]] -= float(power_weight) * lp_cand["power_vec"]
 
         lp_solve = (
-            _apply_cont_window(lp_cand, cand_activities, cont_rates)
+            _apply_cont_window(lp_cand, cand_activities, cont_rates, sloop_candidates)
             if use_window
             else lp_cand
         )
-        return lp_cand, c_pure_cand, solve_quantized_milp(lp_solve, c_pure_cand, decimals=machine_decimals)
+        return lp_cand, c_pure_cand, solve_quantized_milp(
+            lp_solve, c_pure_cand, decimals=machine_decimals
+        )
 
-    active_activities = [a for a in activities if a["id"] in active_ids]
-    lp_red, c_pure, milp_res = _run_max_milp(active_activities, use_window=(machine_decimals >= 1))
+    active_activities = expand_activities_for_sloop_milp(
+        activities, active_base_ids, sloop_candidates, data, rf
+    )
+    allow_window = machine_decimals is not None and machine_decimals >= 1 and not has_sloops
+    lp_red, c_pure, milp_res = _run_max_milp(active_activities, use_window=allow_window)
     if not milp_res.success or milp_res.x is None:
         lp_red, c_pure, milp_res = _run_max_milp(active_activities, use_window=False)
 
@@ -467,7 +625,7 @@ def solve_maximize(
     ):
         expanded = _expand_activities_for_fluid_packaging(active_activities, activities, data)
         if len(expanded) > len(active_activities):
-            lp_exp, c_exp, res_exp = _run_max_milp(expanded, use_window=(machine_decimals >= 1))
+            lp_exp, c_exp, res_exp = _run_max_milp(expanded, use_window=allow_window)
             if not res_exp.success or res_exp.x is None:
                 lp_exp, c_exp, res_exp = _run_max_milp(expanded, use_window=False)
             if res_exp.success and res_exp.x is not None:
@@ -478,9 +636,16 @@ def solve_maximize(
     if not milp_res.success or milp_res.x is None:
         return extract_result(milp_res, lp_red, active_activities, data, None)
 
+    lp_clean_milp = (
+        _cap_sloop_bounds_for_cleanup(
+            lp_red, active_activities, milp_res.x, getattr(milp_res, "sloop_machines", {})
+        )
+        if has_sloops
+        else lp_red
+    )
     x_milp_clean = cleanup_solution(
         x_vec=milp_res.x,
-        lp=lp_red,
+        lp=lp_clean_milp,
         activities=active_activities,
         protected_items=protected,
         min_targets=min_targets,
@@ -512,8 +677,8 @@ def solve_maximize_rounded(
     machine_decimals: int | None = None,
 ) -> tuple[OptimizationResult, dict[str, float], float, OptimizationResult]:
     """
-    1. Résout en continu sous `input_limits`.
-    2. Arrondit chaque item actif (et la puissance si power_weight > 0) selon `round_mode` (ceil par défaut).
+    1. Résout en continu (avec Somersloops discrets si demandés) sous `input_limits`.
+    2. Arrondit chaque item actif (et la puissance si power_weight > 0) selon `round_mode`.
     3. Re-résout via `solve_target` (avec dépassement minimal autorisé si `ceil`).
     """
     min_targets = min_targets or {}

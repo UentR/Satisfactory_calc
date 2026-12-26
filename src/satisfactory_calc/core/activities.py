@@ -2,7 +2,55 @@ from __future__ import annotations
 
 from satisfactory_calc.core.data_loader import get_machine_name, get_fluid_items
 from satisfactory_calc.core.types import GameData, RecipeFilter
+from satisfactory_calc.core.constants import get_machine_somersloop_slots
+from satisfactory_calc.core.data_loader import get_fluid_items, get_machine_name
+from satisfactory_calc.core.types import GameData, RecipeFilter
 
+
+def make_recipe_activity(
+    rid: str,
+    r: dict,
+    data: GameData,
+    sloop_k: int = 0,
+    sloop_slots: int = 0,
+    sloop_max_clock: float = 2.5,
+    lp_continuous_twin: bool = False,
+) -> dict:
+    """Construit une activité recette normale (sloop_k=0) ou amplifiée (1..sloop_slots)."""
+    machine = r.get("machine", "")
+    output_mult = 1.0 + (sloop_k / sloop_slots) if (sloop_k > 0 and sloop_slots > 0) else 1.0
+
+    # Multiplier les sorties AVANT de soustraire les entrées
+    net: dict[str, float] = {}
+    for item_id, qty in r.get("products", {}).items():
+        net[item_id] = net.get(item_id, 0.0) + float(qty) * output_mult
+    for item_id, qty in r.get("ingredients", {}).items():
+        net[item_id] = net.get(item_id, 0.0) - float(qty)
+
+    if sloop_k == 0:
+        act_id = rid
+    elif lp_continuous_twin:
+        act_id = f"{rid}__SLOOP"
+    else:
+        act_id = f"{rid}__SLOOP_{sloop_k}"
+
+    return {
+        "id": act_id,
+        "base_recipe_id": rid,
+        "label": r.get("name", rid),
+        "machine": machine,
+        "machine_name": get_machine_name(data, machine),
+        "kind": "recipe",
+        "net_items": net,
+        "power_mw": 0.0,
+        "output_mult": output_mult,
+        "somersloop_slots": sloop_slots,
+        "somersloops_per_machine": sloop_k,
+        "max_clock": sloop_max_clock if sloop_k > 0 else 1.0,
+        "sloop_cost_per_rate": (sloop_slots / sloop_max_clock) if lp_continuous_twin else 0.0,
+        "min_power": r.get("minPower"),
+        "max_power": r.get("maxPower"),
+    }
 
 def build_activities(data: GameData, recipe_filter: RecipeFilter | None = None) -> list[dict]:
     rf = recipe_filter or RecipeFilter()
@@ -39,23 +87,22 @@ def build_activities(data: GameData, recipe_filter: RecipeFilter | None = None) 
         if machine in rf.excluded_machines:
             continue
 
-        net: dict[str, float] = {}
-        for item_id, qty in r.get("products", {}).items():
-            net[item_id] = net.get(item_id, 0.0) + float(qty)
-        for item_id, qty in r.get("ingredients", {}).items():
-            net[item_id] = net.get(item_id, 0.0) - float(qty)
-
+        slots = get_machine_somersloop_slots(machine)
         activities.append(
-            {
-                "id": rid,
-                "label": r.get("name", rid),
-                "machine": machine,
-                "machine_name": get_machine_name(data, machine),
-                "kind": "recipe",
-                "net_items": net,
-                "power_mw": 0.0,
-            }
+            make_recipe_activity(rid, r, data, sloop_k=0, sloop_slots=slots)
         )
+        if rf.max_somersloops > 0 and slots > 0:
+            activities.append(
+                make_recipe_activity(
+                    rid,
+                    r,
+                    data,
+                    sloop_k=slots,
+                    sloop_slots=slots,
+                    sloop_max_clock=rf.sloop_max_clock,
+                    lp_continuous_twin=True,
+                )
+            )
 
     for gen_id, spec in data.generators.items():
         if rf.allowed_generators is not None and gen_id not in rf.allowed_generators:
@@ -94,7 +141,60 @@ def build_activities(data: GameData, recipe_filter: RecipeFilter | None = None) 
                     "kind": "generator",
                     "net_items": net_gen,
                     "power_mw": power_mw,
+                    "base_recipe_id": f"{gen_id}__{fuel_id}",
+                    "output_mult": 1.0,
+                    "somersloop_slots": 0,
+                    "somersloops_per_machine": 0,
+                    "max_clock": 1.0,
+                    "sloop_cost_per_rate": 0.0,
                 }
             )
 
     return activities
+
+def expand_activities_for_sloop_milp(
+    all_lp_activities: list[dict],
+    active_base_ids: set[str],
+    sloop_candidate_base_ids: set[str],
+    data: GameData,
+    rf: RecipeFilter,
+) -> list[dict]:
+    """
+    Construit la liste d'activités réduite pour la Passe 2 MILP :
+    - conserve les générateurs actifs,
+    - conserve la version normale (k=0) de chaque recette active ou candidate,
+    - déploie tous les paliers discrets k = 1..slots (slots partiels inclus)
+      pour chaque recette de `sloop_candidate_base_ids`.
+    """
+    all_recipes = {
+        **data.recipes_standard,
+        **data.recipes_alternate,
+        **data.recipes_packaging,
+    }
+    out: list[dict] = []
+
+    for act in all_lp_activities:
+        if act["kind"] == "generator" and act["id"] in active_base_ids:
+            out.append(act)
+
+    needed_recipes = active_base_ids | sloop_candidate_base_ids
+    for rid in sorted(needed_recipes):
+        r = all_recipes.get(rid)
+        if r is None:
+            continue
+        slots = get_machine_somersloop_slots(r.get("machine", ""))
+        out.append(make_recipe_activity(rid, r, data, sloop_k=0, sloop_slots=slots))
+        if rf.max_somersloops > 0 and slots > 0 and rid in sloop_candidate_base_ids:
+            for k in range(1, slots + 1):
+                out.append(
+                    make_recipe_activity(
+                        rid,
+                        r,
+                        data,
+                        sloop_k=k,
+                        sloop_slots=slots,
+                        sloop_max_clock=rf.sloop_max_clock,
+                        lp_continuous_twin=False,
+                    )
+                )
+    return out

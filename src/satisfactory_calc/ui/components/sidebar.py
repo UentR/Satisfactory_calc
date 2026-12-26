@@ -10,6 +10,7 @@ from satisfactory_calc.core import (
     MAP_RESOURCES_LIMITS,
     GameData,
     get_item_unit,
+    MAP_MAX_SOMERSLOOPS,
 )
 
 MACHINE_PRECISION_OPTIONS: dict[str, str] = {
@@ -21,6 +22,10 @@ MACHINE_PRECISION_OPTIONS: dict[str, str] = {
     "none": "Continu (flottant brut)",
 }
 
+SLOOP_CLOCK_OPTIONS: dict[float, str] = {
+    2.5: "250 % (3 Shards)",
+    1.0: "100 % (sans shard)",
+}
 
 @dataclass
 class SidebarWidgets:
@@ -38,6 +43,8 @@ class SidebarWidgets:
     machine_precision_select: ui.select
     allowed_gen_select: ui.select
     excluded_mach_select: ui.select
+    max_somersloops_input: ui.number
+    sloop_clock_select: ui.select
 
 
 def build_sidebar(
@@ -97,6 +104,29 @@ def build_sidebar(
         inputs_container = ui.column().classes("w-full gap-1")
 
         ui.separator().classes("my-1")
+        
+        ui.label("Somersloops (amplification auto)").classes(
+            "text-sm font-bold text-purple-300 uppercase"
+        )
+        with ui.row().classes("w-full gap-2 no-wrap"):
+            max_somersloops_input = ui.number(
+                label=f"Budget (0–{MAP_MAX_SOMERSLOOPS})",
+                value=state["max_somersloops"],
+                min=0,
+                max=MAP_MAX_SOMERSLOOPS,
+                step=1,
+                on_change=lambda e: on_set_state(
+                    "max_somersloops",
+                    int(max(0, min(MAP_MAX_SOMERSLOOPS, e.value or 0))),
+                ),
+            ).classes("w-1/2").props("dense outlined")
+
+            sloop_clock_select = ui.select(
+                options=SLOOP_CLOCK_OPTIONS,
+                value=state["sloop_max_clock"],
+                label="Cadence sloopée",
+                on_change=lambda e: on_set_state("sloop_max_clock", float(e.value)),
+            ).classes("w-1/2").props("dense outlined")
 
         with ui.expansion("3. Filtres (Alternatives, Converter, Générateurs)", icon="tune").classes(
             "w-full bg-[#2b2b2b] rounded border border-[#3c3c3c]"
@@ -178,6 +208,8 @@ def build_sidebar(
         machine_precision_select=machine_precision_select,
         allowed_gen_select=allowed_gen_select,
         excluded_mach_select=excluded_mach_select,
+        max_somersloops_input=max_somersloops_input,
+        sloop_clock_select=sloop_clock_select,
     )
 
 

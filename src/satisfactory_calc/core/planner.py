@@ -3,7 +3,11 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-from satisfactory_calc.core.constants import DEFAULT_UNLIMITED_INPUTS
+from satisfactory_calc.core.constants import (
+    DEFAULT_UNLIMITED_INPUTS,
+    estimate_step_power_mw,
+    get_machine_power_spec,
+)
 from satisfactory_calc.core.data_loader import get_item_unit, get_machine_name
 from satisfactory_calc.core.types import GameData, OptimizationResult
 
@@ -122,15 +126,50 @@ def build_plan(
             return
         raw_in = {k: -v * rate for k, v in act["net_items"].items() if v < 0}
         raw_out = {k: v * rate for k, v in act["net_items"].items() if v > 0}
+
+        m_name = act.get("machine_name", get_machine_name(data, act["machine"]))
+        max_clock = float(act.get("max_clock", 1.0))
+        output_mult = float(act.get("output_mult", 1.0))
+        sloop_slots = int(act.get("somersloop_slots", 0))
+        sloop_k = int(act.get("somersloops_per_machine", 0))
+        tol = 1e-6 if sloop_k > 0 else 1e-9
+        phys_machines = int(math.ceil(rate / max_clock - tol)) if rate > 1e-9 else 0
+        sloops_here = phys_machines * sloop_k
+
+        if act["kind"] == "generator":
+            est_avg_mw, est_peak_mw = 0.0, 0.0
+        else:
+            avg_base, peak_base = get_machine_power_spec(
+                f"{act['machine']} {m_name}",
+                act.get("min_power"),
+                act.get("max_power"),
+            )
+            est_avg_mw, est_peak_mw = estimate_step_power_mw(
+                rate,
+                avg_base,
+                peak_base,
+                max_clock=max_clock,
+                output_mult=output_mult,
+            )
+
         active_nodes.append(
             {
                 "id": act_id,
+                "base_recipe_id": act.get("base_recipe_id", act_id),
                 "name": act["label"],
                 "machine": act["machine"],
-                "machine_name": act.get("machine_name", get_machine_name(data, act["machine"])),
+                "machine_name": m_name,
                 "kind": act["kind"],
                 "machines": rate,
+                "physical_machines": phys_machines,
+                "max_clock": max_clock,
+                "output_mult": output_mult,
+                "somersloop_slots": sloop_slots,
+                "somersloops_per_machine": sloop_k,
+                "somersloops_used": sloops_here,
                 "power_mw": round(act["power_mw"] * rate, 2),
+                "est_power_mw": est_avg_mw,
+                "est_peak_power_mw": est_peak_mw,
                 "raw_in": raw_in,
                 "raw_out": raw_out,
                 "inputs": {
@@ -152,7 +191,10 @@ def build_plan(
         node["depth"] = depths[idx]
         node["in_cycle"] = idx in cyclic_indices
 
-    steps = sorted(active_nodes, key=lambda n: (n["depth"], n["kind"] == "generator", n["name"]))
+    steps = sorted(
+        active_nodes,
+        key=lambda n: (n["depth"], n["kind"] == "generator", n["name"], -n["somersloops_per_machine"]),
+    )
 
     # Reconstruction des arêtes exactes (allocation de flux par item, précision 6 décimales)
     all_flow_items = set(result.inputs_used.keys()) | set(result.outputs_produced.keys())
@@ -241,11 +283,20 @@ def build_plan(
                 "kind": "Générateur" if n["kind"] == "generator" else "Production",
                 "exact_count": 0.0,
                 "ceil_count": 0,
+                "somersloops": 0,
+                "est_power_mw": 0.0,
                 "recipes": [],
             }
         bldg_map[m_id]["exact_count"] += n["machines"]
-        bldg_map[m_id]["ceil_count"] += math.ceil(n["machines"] - 1e-9)
-        bldg_map[m_id]["recipes"].append(f"{n['name']} (x{n['machines']:.2f})")
+        bldg_map[m_id]["ceil_count"] += n["physical_machines"]
+        bldg_map[m_id]["somersloops"] += n["somersloops_used"]
+        bldg_map[m_id]["est_power_mw"] += n["est_power_mw"]
+        sl_tag = (
+            f" [×{n['output_mult']:g}, {n['somersloops_used']} sloops]"
+            if n["somersloops_used"] > 0
+            else ""
+        )
+        bldg_map[m_id]["recipes"].append(f"{n['name']} (x{n['machines']:.2f}){sl_tag}")
 
     buildings_table = [
         {
@@ -253,10 +304,19 @@ def build_plan(
             "kind": v["kind"],
             "exact_count": round(v["exact_count"], 3),
             "ceil_count": v["ceil_count"],
+            "somersloops": v["somersloops"],
+            "est_power_mw": round(v["est_power_mw"], 1),
             "details": ", ".join(v["recipes"]),
         }
         for v in sorted(bldg_map.values(), key=lambda x: (x["kind"], -x["exact_count"]))
     ]
+
+    est_power_mw = round(sum(s["est_power_mw"] for s in steps), 1)
+    est_peak_mw = round(sum(s["est_peak_power_mw"] for s in steps), 1)
+    sloop_power_mw = round(
+        sum(s["est_power_mw"] for s in steps if s["somersloops_used"] > 0), 1
+    )
+    total_sloops = sum(s["somersloops_used"] for s in steps)
 
     return {
         "steps": steps,
@@ -266,6 +326,10 @@ def build_plan(
         "desired_items": desired_items,
         "summary": {
             "power_produced_mw": result.power_produced_mw,
+            "est_power_consumption_mw": est_power_mw,
+            "est_peak_power_mw": est_peak_mw,
+            "sloop_power_consumption_mw": sloop_power_mw,
+            "somersloops_used": total_sloops,
             "total_machines": result.total_machines,
             "total_buildings_ceil": sum(b["ceil_count"] for b in buildings_table),
             "sink_points_per_min": result.sink_points_per_min,
@@ -283,7 +347,7 @@ def simplify_plan(
     Calcule la vue simplifiée d'un plan selon les étapes marquées comme faites.
     - Si collapse=True : coupe les entrées des étapes faites et masque par parcours
       arrière (BFS) toute la chaîne amont qui ne sert qu'à ces étapes (cycles inclus).
-    - Recalcule aussi le nombre de bâtiments restants à construire.
+    - Recalcule aussi le nombre de bâtiments et Somersloops restants à poser.
     """
     steps = plan.get("steps", [])
     edges = plan.get("edges", [])
@@ -361,6 +425,8 @@ def simplify_plan(
     for s in steps:
         m_id = s["machine"]
         is_remaining = (s["id"] in visible_step_ids) and (s["id"] not in valid_done)
+        phys = int(s.get("physical_machines", math.ceil(s["machines"] - 1e-9)))
+        sloops_here = int(s.get("somersloops_used", 0))
         if m_id not in bldg_map:
             bldg_map[m_id] = {
                 "machine": s["machine_name"],
@@ -369,15 +435,26 @@ def simplify_plan(
                 "ceil_count": 0,
                 "remaining_exact": 0.0,
                 "remaining_ceil": 0,
+                "somersloops": 0,
+                "remaining_somersloops": 0,
+                "est_power_mw": 0.0,
                 "recipes": [],
             }
         bldg_map[m_id]["exact_count"] += s["machines"]
-        bldg_map[m_id]["ceil_count"] += math.ceil(s["machines"] - 1e-9)
+        bldg_map[m_id]["ceil_count"] += phys
+        bldg_map[m_id]["somersloops"] += sloops_here
+        bldg_map[m_id]["est_power_mw"] += float(s.get("est_power_mw", 0.0))
         if is_remaining:
             bldg_map[m_id]["remaining_exact"] += s["machines"]
-            bldg_map[m_id]["remaining_ceil"] += math.ceil(s["machines"] - 1e-9)
+            bldg_map[m_id]["remaining_ceil"] += phys
+            bldg_map[m_id]["remaining_somersloops"] += sloops_here
         prefix = "✓ " if s["id"] in valid_done else ("↳ " if s["id"] in hidden_step_ids else "")
-        bldg_map[m_id]["recipes"].append(f"{prefix}{s['name']} (x{s['machines']:.2f})")
+        sl_tag = (
+            f" [×{s['output_mult']:g}, {sloops_here} sloops]"
+            if sloops_here > 0
+            else ""
+        )
+        bldg_map[m_id]["recipes"].append(f"{prefix}{s['name']} (x{s['machines']:.2f}){sl_tag}")
 
     buildings_table = [
         {
@@ -387,6 +464,9 @@ def simplify_plan(
             "remaining_ceil": v["remaining_ceil"],
             "exact_count": round(v["exact_count"], 3),
             "ceil_count": v["ceil_count"],
+            "somersloops": v["somersloops"],
+            "remaining_somersloops": v["remaining_somersloops"],
+            "est_power_mw": round(v["est_power_mw"], 1),
             "details": ", ".join(v["recipes"]),
         }
         for v in sorted(bldg_map.values(), key=lambda x: (x["kind"], -x["remaining_exact"], -x["exact_count"]))
@@ -401,4 +481,5 @@ def simplify_plan(
         "visible_outputs": {k: round(v, 6) for k, v in visible_outputs.items()},
         "buildings_table": buildings_table,
         "remaining_buildings_ceil": sum(b["remaining_ceil"] for b in buildings_table),
+        "remaining_somersloops": sum(b["remaining_somersloops"] for b in buildings_table),
     }

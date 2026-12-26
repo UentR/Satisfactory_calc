@@ -90,6 +90,8 @@ def _default_state() -> dict[str, Any]:
         "no_nuclear_waste": True,
         "machine_precision": "2",  # "4", "3", "2", "1", "0", "none"
         "sink_surplus_threshold": 1.0,
+        "max_somersloops": 0,
+        "sloop_max_clock": 2.5,
     }
 
 
@@ -309,6 +311,8 @@ def index() -> None:
             sidebar.use_map_switch.set_value(state["use_map_resources"])
             sidebar.no_waste_switch.set_value(state["no_nuclear_waste"])
             sidebar.machine_precision_select.set_value(state["machine_precision"])
+            sidebar.max_somersloops_input.set_value(state["max_somersloops"])
+            sidebar.sloop_clock_select.set_value(state["sloop_max_clock"])
             sidebar.allow_alt_switch.set_value(state["allow_alternates"])
             sidebar.custom_alt_select.set_value(state["custom_alternates"])
             sidebar.allow_conv_switch.set_value(state["allow_converter"])
@@ -359,6 +363,8 @@ def index() -> None:
             allowed_generators=set(state["allowed_generators"]),
             excluded_machines=set(state["excluded_machines"]),
             no_nuclear_waste=state["no_nuclear_waste"],
+            max_somersloops=int(state["max_somersloops"]),
+            sloop_max_clock=float(state["sloop_max_clock"]),
         )
 
         if state["use_map_resources"]:
@@ -512,7 +518,28 @@ def index() -> None:
             f"{runtime['info_note']} • Progression : {done_count}/{total_steps} étape(s) faite(s)"
         )
         kpis.obj.set_text(f"{res.objective_value:.2f}" if res.objective_value is not None else "OK")
-        kpis.power.set_text(f"{summary['power_produced_mw']:.1f} MW")
+        prod_mw = float(summary.get("power_produced_mw", 0.0))
+        est_mw = float(summary.get("est_power_consumption_mw", 0.0))
+        peak_mw = float(summary.get("est_peak_power_mw", 0.0))
+        kpis.power.set_text(f"{prod_mw:,.1f} MW")
+        peak_txt = f" (pic {peak_mw:,.0f})" if peak_mw > est_mw + 1.0 else ""
+        kpis.power_cons.set_text(f"Conso est. : ~{est_mw:,.1f} MW{peak_txt}")
+        kpis.power_cons.classes(
+            remove="text-gray-400 text-green-400 text-amber-400",
+            add=(
+                "text-green-400"
+                if prod_mw >= est_mw and est_mw > 0
+                else ("text-amber-400" if 0.0 < prod_mw < est_mw else "text-gray-400")
+            ),
+        )
+
+        sloops_used = int(summary.get("somersloops_used", 0))
+        sloops_budget = int(state.get("max_somersloops", 0))
+        sloop_mw = float(summary.get("sloop_power_consumption_mw", 0.0))
+        kpis.somersloops.set_text(f"{sloops_used} / {sloops_budget}")
+        kpis.somersloops_sub.set_text(
+            f"dont ~{sloop_mw:,.1f} MW sloopées" if sloops_used > 0 else "Aucune amplification"
+        )
         kpis.machines.set_text(
             f"{view['remaining_buildings_ceil']} / {summary['total_buildings_ceil']}"
         )

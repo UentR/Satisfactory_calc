@@ -18,6 +18,7 @@ def build_lp_structure(
     soft_inputs: bool = False,
     zero_surplus_items: set[str] | None = None,
     continuous_act_indices: set[int] | None = None,
+    max_somersloops: int = 0,
 ) -> dict:
     all_items: set[str] = set(input_bounds.keys()) | set(min_targets.keys()) | set(extra_items)
     for act in activities:
@@ -54,7 +55,16 @@ def build_lp_structure(
     zero_set = set(zero_list)
     ub_items = [i for i, item_id in enumerate(items_list) if item_id not in zero_set]
 
-    n_ub_rows = len(ub_items) + (1 if min_power_mw > 0.0 else 0)
+    sloop_costs = np.array(
+        [float(act.get("sloop_cost_per_rate", 0.0)) for act in activities], dtype=float
+    )
+    has_lp_sloop_row = int(max_somersloops) > 0 and bool(np.any(sloop_costs > 0.0))
+
+    n_ub_rows = (
+        len(ub_items)
+        + (1 if min_power_mw > 0.0 else 0)
+        + (1 if has_lp_sloop_row else 0)
+    )
     A_ub = np.zeros((n_ub_rows, n_vars), dtype=float)
     b_ub = np.zeros(n_ub_rows, dtype=float)
 
@@ -69,9 +79,16 @@ def build_lp_structure(
                 A_ub[row_idx, e_offset + k] = -1.0
         A_ub[row_idx, s_offset + i] = 1.0
 
+    next_row = len(ub_items)
     if min_power_mw > 0.0:
-        A_ub[len(ub_items), :n_act] = -power_vec
-        b_ub[len(ub_items)] = -float(min_power_mw)
+        A_ub[next_row, :n_act] = -power_vec
+        b_ub[next_row] = -float(min_power_mw)
+        next_row += 1
+
+    # Contrainte continue de budget Somersloops (Passe 1 LP)
+    if has_lp_sloop_row:
+        A_ub[next_row, :n_act] = sloop_costs
+        b_ub[next_row] = float(max_somersloops)
 
     # Vraies égalités (A x)_i + u_i (+ e_i) == 0 (évite la dégénérescence du simplexe)
     if zero_list:
@@ -100,7 +117,12 @@ def build_lp_structure(
         else:
             bounds.append((float(min_targets.get(item_id, 0.0)), None))
 
+    sloop_act_indices = [
+        j for j, act in enumerate(activities) if int(act.get("somersloops_per_machine", 0)) > 0
+    ]
+
     return {
+        "activities": activities,
         "items_list": items_list,
         "item_to_idx": item_to_idx,
         "input_list": input_list,
@@ -125,6 +147,8 @@ def build_lp_structure(
         "min_power_mw": float(min_power_mw),
         "zero_surplus_items": zero_set,
         "continuous_act_indices": set(continuous_act_indices or set()),
+        "max_somersloops": int(max_somersloops),
+        "sloop_act_indices": sloop_act_indices,
     }
 
 
@@ -149,6 +173,8 @@ def extract_result(
             sink_points_per_min=0.0,
             activities_used=activities,
             input_overflow={},
+            somersloops_used=0,
+            sloop_machines={},
         )
 
     n_act = lp["n_act"]
@@ -189,6 +215,18 @@ def extract_result(
         if u_extra[k] > 1e-6
     }
 
+    somersloops_used = 0
+    sloop_machines: dict[str, int] = {}
+    for j in range(n_act):
+        act = activities[j]
+        k_p = int(act.get("somersloops_per_machine", 0))
+        if k_p > 0 and x[j] > 1e-7:
+            c_max = float(act.get("max_clock", 1.0))
+            m_cnt = int(math.ceil(float(x[j]) / c_max - 1e-6))
+            if m_cnt > 0:
+                sloop_machines[act["id"]] = m_cnt
+                somersloops_used += m_cnt * k_p
+
     outputs_produced: dict[str, float] = {}
     sink_pts = 0.0
     for i, item_id in enumerate(lp["items_list"]):
@@ -212,6 +250,8 @@ def extract_result(
         sink_points_per_min=round(sink_pts, 2),
         activities_used=activities,
         input_overflow=input_overflow,
+        somersloops_used=somersloops_used,
+        sloop_machines=sloop_machines,
     )
 
 
@@ -227,34 +267,58 @@ def _snap_scaled_int_bound(val: float, scale: float, is_upper: bool) -> float:
 def solve_quantized_milp(
     lp: dict,
     c: np.ndarray,
-    decimals: int = 2,
+    decimals: int | None = 2,
     time_limit: float = 30.0,
     mip_rel_gap: float = 1e-5,
 ) -> SimpleNamespace:
-    scale = float(10**decimals)
+    scale = float(10**decimals) if decimals is not None else 1.0
     n_act = lp["n_act"]
     n_vars = lp["n_vars"]
 
     cont_act: set[int] = set(lp.get("continuous_act_indices", set()))
-    q_mask = np.array([j not in cont_act for j in range(n_act)], dtype=bool)
-    q_idx = np.flatnonzero(q_mask)
+    if decimals is not None:
+        q_mask = np.array([j not in cont_act for j in range(n_act)], dtype=bool)
+        q_idx = np.flatnonzero(q_mask)
+    else:
+        q_mask = np.zeros(n_act, dtype=bool)
+        q_idx = np.array([], dtype=int)
 
     col_scale = np.ones(n_vars, dtype=float)
     col_scale[q_idx] = scale
 
     # Normalisation de l'objectif en [-1, 1] pour éviter les dérives numériques HiGHS
-    c_scaled = np.asarray(c, dtype=float) / col_scale
+    c_arr = np.asarray(c, dtype=float)
+    c_scaled = c_arr / col_scale
     c_norm = float(np.max(np.abs(c_scaled))) if c_scaled.size > 0 else 0.0
     if c_norm > 0.0:
         c_scaled = c_scaled / c_norm
     else:
         c_norm = 1.0
 
-    integrality = np.zeros(n_vars, dtype=int)
-    integrality[q_idx] = 1
+    # Variables entières m_p >= 0 pour les machines amplifiées (slots partiels + pleins)
+    max_sloops = int(lp.get("max_somersloops", 0))
+    sloop_idx: list[int] = (
+        [
+            j
+            for j in lp.get("sloop_act_indices", [])
+            if int(lp["activities"][j].get("somersloops_per_machine", 0)) > 0
+        ]
+        if max_sloops > 0
+        else []
+    )
+    n_sloop = len(sloop_idx)
+    total_vars = n_vars + n_sloop
 
-    lb = np.zeros(n_vars, dtype=float)
-    ub = np.full(n_vars, np.inf, dtype=float)
+    c_ext = np.zeros(total_vars, dtype=float)
+    c_ext[:n_vars] = c_scaled
+
+    integrality = np.zeros(total_vars, dtype=int)
+    integrality[q_idx] = 1
+    if n_sloop > 0:
+        integrality[n_vars:] = 1
+
+    lb = np.zeros(total_vars, dtype=float)
+    ub = np.full(total_vars, np.inf, dtype=float)
     for idx, (low, high) in enumerate(lp["bounds"]):
         if idx < n_act and q_mask[idx]:
             lb[idx] = _snap_scaled_int_bound(low, scale, is_upper=False) if low is not None else -np.inf
@@ -271,6 +335,8 @@ def solve_quantized_milp(
         nz = row_max > 0.0
         A_ub_s[nz] /= row_max[nz, None]
         b_ub[nz] /= row_max[nz]
+        if n_sloop > 0:
+            A_ub_s = np.hstack([A_ub_s, np.zeros((A_ub_s.shape[0], n_sloop), dtype=float)])
         constraints.append(LinearConstraint(A_ub_s, -np.inf, b_ub))
 
     if lp.get("A_eq") is not None and len(lp["A_eq"]) > 0:
@@ -280,10 +346,38 @@ def solve_quantized_milp(
         nz = row_max > 0.0
         A_eq_s[nz] /= row_max[nz, None]
         b_eq[nz] /= row_max[nz]
+        if n_sloop > 0:
+            A_eq_s = np.hstack([A_eq_s, np.zeros((A_eq_s.shape[0], n_sloop), dtype=float)])
         constraints.append(LinearConstraint(A_eq_s, b_eq, b_eq))
 
+    if n_sloop > 0:
+        # n_sloop lignes : x_j - c_max * m_p <= 0
+        # + 1 ligne budget : sum_p (k_p * m_p) <= max_sloops
+        A_sl = np.zeros((n_sloop + 1, total_vars), dtype=float)
+        b_sl = np.zeros(n_sloop + 1, dtype=float)
+        sloop_eps = 1e-8  # tie-breaker après normalisation c_scaled en [-1, 1]
+
+        for p, j in enumerate(sloop_idx):
+            act = lp["activities"][j]
+            k_p = int(act["somersloops_per_machine"])
+            c_max = float(act.get("max_clock", 1.0))
+            ub[n_vars + p] = float(max_sloops // k_p)
+            # Préfère éviter les sloops inutiles et concentrer dans moins de machines (21 < 22)
+            c_ext[n_vars + p] = sloop_eps * (10.0 * k_p + 1.0)
+
+            A_sl[p, j] = 1.0 / col_scale[j]
+            A_sl[p, n_vars + p] = -c_max
+            A_sl[n_sloop, n_vars + p] = float(k_p)
+
+        b_sl[n_sloop] = float(max_sloops)
+        row_max = np.max(np.abs(A_sl), axis=1)
+        nz = row_max > 0.0
+        A_sl[nz] /= row_max[nz, None]
+        b_sl[nz] /= row_max[nz]
+        constraints.append(LinearConstraint(A_sl, -np.inf, b_sl))
+
     res = milp(
-        c=c_scaled,
+        c=c_ext,
         integrality=integrality,
         bounds=Bounds(lb, ub),
         constraints=constraints,
@@ -291,20 +385,45 @@ def solve_quantized_milp(
     )
 
     if res.x is None or res.status not in (0, 1):
+        mode_lbl = f"pas {1 / scale:g}" if decimals is not None else "Somersloops"
         return SimpleNamespace(
             success=False,
-            message=f"MILP (pas {1 / scale:g}) infaisable : {res.message}",
+            message=f"MILP ({mode_lbl}) infaisable : {res.message}",
             x=None,
             fun=None,
+            sloop_machines={},
         )
 
-    x_full = res.x.copy()
-    x_full[q_idx] = np.round(np.rint(x_full[q_idx]) / scale, decimals)
+    x_full = res.x[:n_vars].copy()
+    if decimals is not None and q_idx.size > 0:
+        x_full[q_idx] = np.round(np.rint(x_full[q_idx]) / scale, decimals)
+
+    sloop_machines: dict[str, int] = {}
+    if n_sloop > 0:
+        m_vals = np.rint(res.x[n_vars:]).astype(int)
+        for p, j in enumerate(sloop_idx):
+            act = lp["activities"][j]
+            c_max = float(act.get("max_clock", 1.0))
+            m_cnt = int(max(0, m_vals[p]))
+            if m_cnt <= 0:
+                x_full[j] = 0.0
+            else:
+                if x_full[j] > c_max * m_cnt:
+                    x_full[j] = c_max * m_cnt
+                if x_full[j] > 1e-7:
+                    sloop_machines[act["id"]] = m_cnt
 
     suffix = "" if res.status == 0 else " (meilleure solution dans le temps imparti)"
+    if decimals is not None:
+        sloop_tag = " + Somersloops" if n_sloop > 0 else ""
+        msg = f"MILP exact (pas {1 / scale:g} machine{sloop_tag}){suffix}"
+    else:
+        msg = f"MILP Somersloops (machines continues){suffix}"
+
     return SimpleNamespace(
         success=True,
-        message=f"MILP exact (pas {1 / scale:g} machine){suffix}",
+        message=msg,
         x=x_full,
-        fun=float(res.fun) * c_norm,
+        fun=float(c_arr @ x_full),
+        sloop_machines=sloop_machines,
     )
